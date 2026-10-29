@@ -1745,12 +1745,17 @@ function renderModulList() {
             ${m.FilePdfUrl ? `<a class="btn btn-sm btn-adaptiva-secondary" href="${m.FilePdfUrl}" target="_blank"><i class="bi bi-download"></i> PDF</a>
               <a class="btn btn-sm btn-adaptiva-secondary" href="${m.FileDocUrl}" target="_blank"><i class="bi bi-file-earmark-word"></i> Word</a>` : ''}
             <button class="btn btn-sm btn-adaptiva-secondary" id="btnUnduh-${m.ID}" onclick="unduhModulAjar('${m.ID}')"><i class="bi bi-file-earmark-arrow-down"></i> ${m.FilePdfUrl ? 'Buat Ulang Dokumen' : 'Unduh Dokumen'}</button>
+            <button class="btn btn-sm text-danger" onclick="hapusModulAjarNow('${m.ID}', ${JSON.stringify(esc(m.Materi))})" title="Hapus Modul Ajar"><i class="bi bi-trash"></i></button>
           </div>
         </div>
         ${m.Status === 'Dikembalikan' && m.CatatanValidasi ? `<div class="alert alert-warning py-2 mb-0 small"><b>Catatan Validator:</b> ${esc(m.CatatanValidasi)}</div>` : ''}
       </div>`).join('');
     document.getElementById('modulListWrap').innerHTML = `<h6 class="mt-4 mb-2">Daftar Modul Ajar</h6>${rows || '<p class="text-muted">Belum ada Modul Ajar.</p>'}`;
   });
+}
+function hapusModulAjarNow(modulId, materi) {
+  confirmDelete('hapusModulAjar', modulId, renderModulList,
+    'Hapus Modul Ajar "' + materi + '"? Tindakan ini tidak dapat dibatalkan.');
 }
 function unduhModulAjar(modulId) {
   const btn = document.getElementById('btnUnduh-' + modulId);
