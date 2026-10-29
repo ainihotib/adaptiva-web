@@ -1808,8 +1808,8 @@ function labelRowHtml_(label, contentHtml, isHeader) {
     ? `<tr class="table-light"><th colspan="2">${esc(label)}</th></tr>`
     : `<tr><td class="text-nowrap fw-semibold" style="width:220px;vertical-align:top">${esc(label)}</td><td>${contentHtml || '-'}</td></tr>`;
 }
-function formatMengaplikasiKelompokHtml_(tahapMengaplikasi) {
-  const kelompokObj = (tahapMengaplikasi && tahapMengaplikasi.kelompok) || {};
+function formatKelompokHtml_(tahap) {
+  const kelompokObj = (tahap && tahap.kelompok) || {};
   const bagian = TIER_ORDER_PREVIEW_.filter(k => kelompokObj[k]).map(k => {
     const kp = kelompokObj[k] || {};
     return `<div class="mb-2"><b>${esc(TIER_LABEL_PREVIEW_[k])}:</b><br>${bulletHtml_(kp.kegiatan)}` +
@@ -1822,9 +1822,9 @@ function pertemuanTableHtml_(p) {
         merefleksi = p.tahapIntiMerefleksi || {}, penutup = p.tahapPenutup || {};
   const baris = [
     ['Awal', bulletHtml_(awal.kegiatan), nl2br_(awal.prinsip), awal.waktu],
-    ['Inti – Memahami' + (memahami.sintaks ? '<br><small>(' + esc(memahami.sintaks) + ')</small>' : ''), bulletHtml_(memahami.kegiatan), nl2br_(memahami.prinsip), memahami.waktu],
-    ['Inti – Mengaplikasi' + (mengaplikasi.sintaks ? '<br><small>(' + esc(mengaplikasi.sintaks) + ')</small>' : ''), formatMengaplikasiKelompokHtml_(mengaplikasi), nl2br_(mengaplikasi.prinsip), mengaplikasi.waktu],
-    ['Inti – Merefleksi' + (merefleksi.sintaks ? '<br><small>(' + esc(merefleksi.sintaks) + ')</small>' : ''), bulletHtml_(merefleksi.kegiatan), nl2br_(merefleksi.prinsip), merefleksi.waktu],
+    ['Inti – Memahami' + (memahami.sintaks ? '<br><small>(' + esc(memahami.sintaks) + ')</small>' : ''), formatKelompokHtml_(memahami), nl2br_(memahami.prinsip), memahami.waktu],
+    ['Inti – Mengaplikasi' + (mengaplikasi.sintaks ? '<br><small>(' + esc(mengaplikasi.sintaks) + ')</small>' : ''), formatKelompokHtml_(mengaplikasi), nl2br_(mengaplikasi.prinsip), mengaplikasi.waktu],
+    ['Inti – Merefleksi' + (merefleksi.sintaks ? '<br><small>(' + esc(merefleksi.sintaks) + ')</small>' : ''), formatKelompokHtml_(merefleksi), nl2br_(merefleksi.prinsip), merefleksi.waktu],
     ['Penutup', bulletHtml_(penutup.kegiatan), nl2br_(penutup.prinsip), penutup.waktu]
   ];
   return `<h6 class="mt-3">Pertemuan ${esc(p.nomor)} — ${esc(p.judul)}${p.fokus ? ' (' + esc(p.fokus) + ')' : ''}</h6>
