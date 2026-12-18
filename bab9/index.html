@@ -151,7 +151,6 @@ table{border-collapse:collapse;width:100%}th,td{border:2px solid #d6e3f3;padding
 <p class="tag">Berilmu, Berakhlak Mulia, dan Menebar kebaikan. 💚</p>
 <p>Yuk, kita mulai dengan membaca basmalah!</p>
 <div class="ar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ</div>
-<button class="btn y sbtn" id="sambBtn" type="button">🔊 Dengarkan sambutan</button>
 </div>
 <img class="cover" id="gCover" alt="Bab 9">
 <div class="row"><img id="gPk" alt="Peta konsep"><h2>Bab 9 · Kisah Nabi Muhammad SAW<br><small style="font-size:14px;color:#456">Pembelajaran Digital Interaktif PAI Kelas 6 · SD Islam Al Azhar</small></h2></div>
@@ -160,7 +159,7 @@ table{border-collapse:collapse;width:100%}th,td{border:2px solid #d6e3f3;padding
 <input type="text" id="gName" placeholder="Nama lengkap" autocomplete="off"><div style="height:8px"></div>
 <input type="text" id="gKelas" placeholder="Kelas (contoh: 6A)" autocomplete="off">
 <div id="gErr" style="color:#e5484d;font-weight:800;min-height:22px"></div>
-<button class="btn" id="gGo" style="font-size:19px">Mulai Belajar ▶</button>
+<button class="btn y" id="gSpk" type="button">🔊 Dengar sambutan</button> <button class="btn" id="gGo" style="font-size:19px">Mulai Belajar ▶</button>
 </div></div>
 
 <header class="hero"><div class="row">
@@ -3048,7 +3047,7 @@ const SRC="data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMA
 let au=null,played=false;
 window.SAMB_PLAYING=()=>!!(au&&!au.paused&&!au.ended)||!!(window._sambTTS&&speechSynthesis.speaking);
 const card=document.getElementById('sambutan'),btn=document.getElementById('sambBtn');
-function mark(on){card&&card.classList.toggle('on',on);const b2=btn||document.getElementById('gSpk');if(b2)b2.textContent=on?'⏹ Hentikan sambutan':'🔊 Dengarkan sambutan'}
+function mark(on){card&&card.classList.toggle('on',on);const b2=btn||document.getElementById('gSpk');if(b2)b2.textContent=on?'⏹ Hentikan sambutan':'🔊 Dengar sambutan'}
 function tts(){if(!('speechSynthesis' in window))return Promise.reject();try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(TXT);u.lang='id-ID';u.rate=0.95;u.pitch=0.85;
  const V=speechSynthesis.getVoices().filter(x=>x.lang.toLowerCase().replace('_','-').startsWith('id'));
  u.voice=V.find(x=>/ardi|andika|male|pria|laki/i.test(x.name))||V[0]||null;
@@ -3059,7 +3058,7 @@ function play(){
 function stop(){if(au)au.pause();if(window._sambTTS){speechSynthesis.cancel();window._sambTTS=false}mark(false)}
 const EV=['pointerdown','keydown','touchstart'];
 function first(e){EV.forEach(t=>document.removeEventListener(t,first,true));if(played)return;if(e&&e.target&&(e.target.id==='sambBtn'||e.target.id==='gSpk'))return;played=true;play().catch(()=>{played=false})}
-if(btn)btn.addEventListener('click',()=>window.SAMB_TOGGLE());
+if(btn)btn.addEventListener('click',()=>window.SAMB_TOGGLE());const gS=document.getElementById('gSpk');if(gS)gS.onclick=()=>window.SAMB_TOGGLE();
 window.SAMB_STOP=()=>{played=true;EV.forEach(t=>document.removeEventListener(t,first,true));stop()};window.SAMB_TOGGLE=()=>{played=true;EV.forEach(t=>document.removeEventListener(t,first,true));if(window.SAMB_PLAYING())stop();else play().catch(()=>{})};
 function start(){play().then(()=>{played=true}).catch(()=>{EV.forEach(t=>document.addEventListener(t,first,true))})}
 if(document.readyState==='complete')start();else window.addEventListener('load',start);

@@ -3130,7 +3130,7 @@ const SRC="data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMA
 let au=null,played=false;
 window.SAMB_PLAYING=()=>!!(au&&!au.paused&&!au.ended)||!!(window._sambTTS&&speechSynthesis.speaking);
 const card=document.getElementById('sambutan'),btn=document.getElementById('sambBtn');
-function mark(on){card&&card.classList.toggle('on',on);const b2=btn||document.getElementById('gSpk');if(b2)b2.textContent=on?'⏹ Hentikan sambutan':'🔊 Dengarkan sambutan'}
+function mark(on){card&&card.classList.toggle('on',on);const b2=btn||document.getElementById('gSpk');if(b2)b2.textContent=on?'⏹ Hentikan sambutan':'🔊 Dengar sambutan'}
 function tts(){if(!('speechSynthesis' in window))return Promise.reject();try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(TXT);u.lang='id-ID';u.rate=0.95;u.pitch=0.85;
  const V=speechSynthesis.getVoices().filter(x=>x.lang.toLowerCase().replace('_','-').startsWith('id'));
  u.voice=V.find(x=>/ardi|andika|male|pria|laki/i.test(x.name))||V[0]||null;
