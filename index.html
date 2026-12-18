@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Peracik Prompt Media Interaktif</title>
+<meta name="description" content="Susun prompt untuk membuat media pembelajaran digital interaktif semua mapel dan jenjang, siap ditempel ke Claude, Gemini, ChatGPT, atau AI lain.">
+<meta name="theme-color" content="#0f7a43">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f7a43'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle'%3E%E2%9C%A8%3C/text%3E%3C/svg%3E">
+<style>
+:root{--g:#0f7a43;--g2:#e7f6ee;--b:#1b5fd1;--b2:#e8f0fe;--y:#f5b800;--y2:#fff6d6;--ink:#1d2433;--mut:#5b6476;--line:#dfe4ec;--bg:#f4f7fb;--r:16px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Nunito","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5}
+a{color:var(--b)}
+header{background:linear-gradient(120deg,var(--g),#139a56 55%,var(--b));color:#fff;padding:22px 16px 58px;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(245,184,0,.35)}
+.wrap{max-width:1040px;margin:0 auto;position:relative;z-index:1}
+header h1{margin:0 0 4px;font-size:clamp(22px,4.4vw,34px);line-height:1.2}
+header p{margin:0;opacity:.95;max-width:720px}
+.pill{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:2px 10px;font-size:13px;margin:0 6px 8px 0}
+main{max-width:1040px;margin:-40px auto 40px;padding:0 12px;position:relative;z-index:2}
+.steps{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
+.steps::-webkit-scrollbar{display:none}
+.steps button{flex:0 0 auto;border:0;background:#fff;color:var(--mut);border-radius:99px;padding:9px 14px;font:inherit;font-weight:700;font-size:14px;box-shadow:0 2px 6px rgba(20,40,80,.08);cursor:pointer}
+.steps button .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--ink);margin-right:6px;font-size:12px}
+.steps button.on{background:var(--g);color:#fff}
+.steps button.on .n{background:var(--y);color:#222}
+.lvl label{flex:1 1 260px;justify-content:flex-end;flex-wrap:wrap}.lvl select{max-width:100%}
+.steps button.done .n{background:var(--g2);color:var(--g)}
+.card{background:#fff;border-radius:var(--r);box-shadow:0 6px 22px rgba(20,40,80,.08);padding:20px;margin-bottom:14px}
+.card h2{margin:0 0 4px;font-size:21px}
+.card h3{margin:18px 0 8px;font-size:16px;color:var(--g)}
+.lead{color:var(--mut);margin:0 0 14px}
+.grid{display:grid;gap:12px}
+@media(min-width:720px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}}
+label.f{display:block;font-weight:700;font-size:14px}
+label.f small{font-weight:400;color:var(--mut)}
+input[type=text],input[type=number],input[type=url],select,textarea{width:100%;margin-top:5px;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--b);box-shadow:0 0 0 3px var(--b2)}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;background:#fff;transition:.15s}
+.chk:hover{border-color:#b9c6da}
+.chk input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--g);flex:0 0 auto}
+.chk b{display:block;font-size:15px}
+.chk span{color:var(--mut);font-size:13px}
+.chk.on{border-color:var(--g);background:var(--g2)}
+.chk.rec:after{content:"disarankan";margin-left:auto;font-size:11px;font-weight:800;color:#8a6500;background:var(--y2);border-radius:99px;padding:2px 8px;white-space:nowrap;align-self:flex-start}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:0;border-radius:12px;padding:11px 16px;font:inherit;font-weight:800;cursor:pointer;background:var(--g);color:#fff;display:inline-flex;gap:6px;align-items:center;justify-content:center}
+.btn:hover{filter:brightness(1.05)}
+.btn.o{background:#fff;color:var(--g);border:1.5px solid var(--g)}
+.btn.b{background:var(--b)}
+.btn.y{background:var(--y);color:#222}
+.btn.s{padding:7px 12px;font-size:14px;border-radius:10px}
+.nav{display:flex;justify-content:space-between;gap:8px;margin-top:16px}
+.note{background:var(--y2);border-left:5px solid var(--y);border-radius:10px;padding:10px 12px;font-size:14px;margin:10px 0}
+.note.b{background:var(--b2);border-color:var(--b)}
+.note.g{background:var(--g2);border-color:var(--g)}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl td,.tbl th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:middle}
+.tbl input{width:80px;margin:0}
+.tot{font-weight:900;color:var(--g)}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw label{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;cursor:pointer;font-size:14px;font-weight:700;background:#fff}
+.sw label.on{border-color:var(--g);background:var(--g2)}
+.sw input{accent-color:var(--g)}
+.dots{display:inline-flex;gap:3px}
+.dots i{width:16px;height:16px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.1)}
+.colors{display:flex;gap:10px;flex-wrap:wrap}
+.colors input[type=color]{width:54px;height:40px;border:1.5px solid var(--line);border-radius:10px;padding:2px;background:#fff}
+.gcount{font-weight:800;color:var(--g)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.tabs button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font:inherit;font-weight:800;font-size:14px;cursor:pointer;color:var(--mut)}
+.tabs button.on{border-color:var(--b);background:var(--b);color:#fff}
+pre#out{white-space:pre-wrap;word-wrap:break-word;background:#0f1a2b;color:#e8eef9;border-radius:14px;padding:16px;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;max-height:62vh;overflow:auto;margin:0}
+.meta{font-size:13px;color:var(--mut);margin:8px 0 0}
+.howto ol{padding-left:20px;margin:6px 0}
+.howto li{margin:4px 0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(30px);opacity:0;background:#16233a;color:#fff;padding:11px 18px;border-radius:99px;font-weight:800;transition:.25s;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.sum{display:grid;gap:6px;font-size:14px}
+.sum div{display:flex;gap:8px}
+.sum b{min-width:120px;color:var(--mut);font-weight:700}
+.hide{display:none!important}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:0 12px 30px}
+@media print{header,.steps,.nav,footer,.noprint{display:none!important}main{margin:0}.card{box-shadow:none}pre#out{max-height:none;background:#fff;color:#000;border:1px solid #ccc}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <span class="pill">✨ Gratis</span><span class="pill">Tanpa install</span><span class="pill">Tanpa akun</span><span class="pill">TK sampai SMA/SMK</span>
+  <h1>Peracik Prompt Media Interaktif</h1>
+  <p>Isi formulir singkat, lalu salin prompt yang tersusun otomatis. Tempel ke Claude, Gemini, ChatGPT, atau AI lain bersama PDF buku, dan jadilah media belajar digital interaktif lengkap dengan materi, game, AR, asesmen, sertifikat, dan rekap nilai.</p>
+ </div>
+</header>
+
+<main>
+ <nav class="steps" id="steps"></nav>
+
+ <!-- STEP 1 -->
+ <section class="card step" data-step="1">
+  <h2>1. Identitas Pembelajaran</h2>
+  <p class="lead">Pilih mapel dan jenjang lebih dulu. Banyak isian lain akan menyesuaikan otomatis.</p>
+  <div class="grid g2">
+   <label class="f">Mata pelajaran
+    <select id="mapel"></select>
+   </label>
+   <label class="f" id="mapelLainWrap">Nama mapel lainnya
+    <input type="text" id="mapelLain" placeholder="Contoh: Prakarya, Bahasa Sunda, Dasar-Dasar Otomotif">
+   </label>
+   <label class="f">Jenjang
+    <select id="jenjang"></select>
+   </label>
+   <label class="f">Kelas
+    <select id="kelas"></select>
+   </label>
+   <label class="f">Fase <small>(otomatis, bisa diubah)</small>
+    <input type="text" id="fase">
+   </label>
+   <label class="f">Kurikulum
+    <select id="kurikulum"><option>Kurikulum Merdeka</option><option>Kurikulum 2013</option><option>Kurikulum sekolah sendiri</option></select>
+   </label>
+   <label class="f">Semester
+    <select id="semester"><option value="">(tidak disebut)</option><option>1 (Ganjil)</option><option>2 (Genap)</option></select>
+   </label>
+   <label class="f">Nomor bab / unit / tema
+    <input type="text" id="bab" placeholder="Contoh: 10">
+   </label>
+  </div>
+  <div class="grid" style="margin-top:12px">
+   <label class="f">Judul bab
+    <input type="text" id="judul" placeholder="Contoh: Kisah Sahabat Nabi Muhammad">
+   </label>
+   <div class="grid g2">
+    <label class="f">Nama sekolah
+     <input type="text" id="sekolah" placeholder="Contoh: SD Islam Al Azhar 1">
+    </label>
+    <label class="f">Nama guru <small>(untuk sertifikat, boleh kosong)</small>
+     <input type="text" id="guru" placeholder="Contoh: Ibu Aini">
+    </label>
+   </div>
+   <label class="chk" id="islamWrap"><input type="checkbox" id="islam"><div><b>Sekolah Islam: sisipkan nilai-nilai Islami</b><span>Salam dan basmalah di sambutan, muatan adab Islami, ucapan benar dan salah bisa memakai bahasa Arab, dan font Arab untuk ayat atau doa.</span></div></label>
+  </div>
+  <div class="nav"><span></span><button class="btn next">Lanjut ➜</button></div>
+ </section>
+
+ <!-- STEP 2 -->
+ <section class="card step" data-step="2">
+  <h2>2. Bagian Media</h2>
+  <p class="lead">Urutan mengikuti pola media yang sudah teruji (14 bagian). Matikan yang tidak perlu, dan ubah nama bagian bila istilahnya kurang pas untuk mapel Anda.</p>
+  <div class="grid g2" id="secList"></div>
+  <h3>Sampul dan gambar</h3>
+  <div class="grid g2">
+   <label class="f">Jumlah pilihan sampul di halaman pembuka
+    <select id="cover"><option value="2">2 sampul, murid memilih 1 yang tampil besar</option><option value="1">1 sampul saja</option></select>
+   </label>
+   <label class="f">Sumber gambar
+    <select id="imgSrc"><option value="pdf">Ambil dari PDF buku (sampul, peta konsep, gambar murid)</option><option value="svg">Ilustrasi buatan AI (SVG/emoji) bila PDF tidak bisa dipotong</option></select>
+   </label>
+  </div>
+  <h3>Sambutan suara di halaman pembuka</h3>
+  <label class="chk"><input type="checkbox" id="sambutanOn" checked><div><b>Putar sambutan guru sekali saat link dibuka</b><span>Hanya suara, tanpa teks di layar. Ada tombol "Dengar sambutan", dan suara berhenti saat murid menekan Mulai Belajar.</span></div></label>
+  <label class="f" style="margin-top:10px">Teks sambutan <small>(boleh diedit; [JUDUL] dan [MAPEL] diganti otomatis)</small>
+   <textarea id="sambutan" rows="7"></textarea>
+  </label>
+  <div class="nav"><button class="btn o prev">⟵ Kembali</button><button class="btn next">Lanjut ➜</button></div>
+ </section>
+
+ <!-- STEP 3 -->
+ <section class="card step" data-step="3">
+  <h2>3. Games</h2>
+  <p class="lead">Game bertanda <b>disarankan</b> dipilih otomatis sesuai mapel dan jenjang. Anda bebas menambah atau mengurangi. Terpilih: <span class="gcount" id="gCount">0</span> game.</p>
+  <div class="row noprint lvl" style="margin-bottom:10px">
+   <button class="btn s o" id="gRec">↺ Pakai saran</button>
+   <button class="btn s o" id="gNone">Kosongkan</button>
+   <label class="f" style="display:flex;align-items:center;gap:8px;margin-left:auto">Tingkat level
+    <select id="gLevel" style="width:auto;margin:0"><option value="3">3 level (mudah, sedang, sulit)</option><option value="2">2 level</option><option value="1">1 level</option></select>
+   </label>
+  </div>
+  <div class="grid g3" id="gameList"></div>
+  <h3>Game Augmented Reality (AR)</h3>
+  <div class="grid g2" id="arList"></div>
+  <div class="note b">Setiap game AR diberi dua pilihan: <b>sentuh layar</b> (HP, tablet, IFP) dan <b>jarak jauh</b> lewat kamera (murid menunjuk gelembung jawaban dengan tangan). Bila kamera ditolak, game tetap bisa dimainkan.</div>
+  <label class="f" style="margin-top:10px">Game atau ide tambahan <small>(opsional)</small>
+   <input type="text" id="gExtra" placeholder="Contoh: Lomba Cepat Tepat antarkelompok untuk IFP">
+  </label>
+  <div class="nav"><button class="btn o prev">⟵ Kembali</button><button class="btn next">Lanjut ➜</button></div>
+ </section>
+
+ <!-- STEP 4 -->
+ <section class="card step" data-step="4">
+  <h2>4. Asesmen</h2>
+  <p class="lead">Jumlah bawaan mengikuti jenjang. Ubah sesuai kebutuhan.</p>
+  <div class="grid g2">
+   <label class="f">Jumlah soal Asesmen Formatif
+    <input type="number" id="formatif" min="0" max="30" value="10">
+   </label>
+   <label class="f">Jumlah pilihan jawaban (PG)
+    <select id="opsi"><option value="3">3 pilihan</option><option value="4">4 pilihan (A–D)</option><option value="5">5 pilihan (A–E)</option></select>
+   </label>
+  </div>
+  <h3>Asesmen Sumatif</h3>
+  <table class="tbl" id="sumTbl">
+   <tr><th>Bentuk soal</th><th>Jumlah</th></tr>
+  </table>
+  <p>Total: <span class="tot" id="sumTot">0</span> butir</p>
+  <h3>Karakter soal</h3>
+  <div class="grid g2" id="soalOpt"></div>
+  <label class="f" style="margin-top:10px">Nilai minimal lulus (KKTP) untuk sertifikat
+   <input type="number" id="kktp" min="0" max="100" value="70" style="max-width:140px">
+  </label>
+  <div class="nav"><button class="btn o prev">⟵ Kembali</button><button class="btn next">Lanjut ➜</button></div>
+ </section>
+
+ <!-- STEP 5 -->
+ <section class="card step" data-step="5">
+  <h2>5. Tampilan, Suara, dan Fitur</h2>
+  <h3>Warna dan karakter</h3>
+  <div class="sw" id="themes"></div>
+  <div class="colors" style="margin-top:10px">
+   <label class="f">Utama<br><input type="color" id="c1"></label>
+   <label class="f">Kedua<br><input type="color" id="c2"></label>
+   <label class="f">Aksen<br><input type="color" id="c3"></label>
+  </div>
+  <div class="grid g2" style="margin-top:12px">
+   <label class="f">Karakter kartun
+    <input type="text" id="karakter" placeholder="Contoh: murid berseragam putih-hijau, putri berkerudung">
+   </label>
+   <label class="f">Font huruf Latin
+    <input type="text" id="fontLatin">
+   </label>
+   <label class="f" id="fontArabWrap">Font huruf Arab
+    <input type="text" id="fontArab">
+   </label>
+   <label class="f">Bahasa media
+    <select id="bahasa"><option>Bahasa Indonesia</option><option>Bahasa Inggris</option><option>Bahasa Indonesia dan Inggris (bilingual)</option><option>Bahasa Arab dengan petunjuk bahasa Indonesia</option><option>Bahasa daerah dengan petunjuk bahasa Indonesia</option></select>
+   </label>
+  </div>
+  <h3>Suara umpan balik <small style="color:var(--mut);font-weight:400">(dipakai bergantian, satu jenis per game)</small></h3>
+  <div class="grid g2">
+   <label class="f">Saat jawaban benar <small>(pisahkan dengan koma)</small><input type="text" id="vBenar"></label>
+   <label class="f">Saat jawaban salah <small>(pisahkan dengan koma)</small><input type="text" id="vSalah"></label>
+   <label class="f">Karakter suara
+    <input type="text" id="vSuara">
+   </label>
+  </div>
+  <h3>Fitur</h3>
+  <div class="grid g2" id="fitList"></div>
+  <div class="grid g2" style="margin-top:12px">
+   <label class="f">PIN guru untuk rekap nilai
+    <input type="text" id="pin" inputmode="numeric" value="1234">
+   </label>
+  </div>
+  <h3>Penerbitan</h3>
+  <div class="grid g2">
+   <label class="f">Tempat menerbitkan
+    <select id="host"><option value="vercel">Vercel</option><option value="netlify">Netlify</option><option value="github">GitHub Pages</option><option value="file">Tidak diterbitkan, cukup file HTML</option></select>
+   </label>
+   <label class="f">Nama proyek / situs <small>(huruf kecil dan tanda -)</small>
+    <input type="text" id="proyek" placeholder="contoh: ipas-kelas5-sekolahku">
+   </label>
+  </div>
+  <div class="nav"><button class="btn o prev">⟵ Kembali</button><button class="btn next">Lihat Prompt ➜</button></div>
+ </section>
+
+ <!-- STEP 6 -->
+ <section class="card step" data-step="6">
+  <h2>6. Prompt Siap Salin</h2>
+  <div class="grid g2">
+   <label class="f">AI yang dipakai
+    <select id="ai"><option value="claude">Claude</option><option value="gemini">Gemini</option><option value="chatgpt">ChatGPT</option><option value="lain">AI lainnya</option></select>
+   </label>
+   <label class="f">Cara mengirim
+    <select id="mode"><option value="tahap">Bertahap, 4 prompt (paling stabil)</option><option value="satu">Satu prompt sekaligus</option></select>
+   </label>
+  </div>
+  <div class="note g howto" id="howto"></div>
+  <div class="tabs" id="outTabs"></div>
+  <pre id="out"></pre>
+  <p class="meta" id="outMeta"></p>
+  <div class="row noprint" style="margin-top:10px">
+   <button class="btn" id="copy">📋 Salin prompt ini</button>
+   <button class="btn b" id="dl">⬇️ Unduh semua (.txt)</button>
+   <button class="btn o" id="share">🔗 Salin link pengaturan</button>
+   <button class="btn o" id="print">🖨️ Cetak</button>
+  </div>
+  <h3>Ringkasan pilihan</h3>
+  <div class="sum" id="sum"></div>
+  <div class="nav"><button class="btn o prev">⟵ Kembali</button><button class="btn y" id="restart">↺ Buat untuk bab lain</button></div>
+ </section>
+
+ <div class="row noprint" style="justify-content:center;margin-top:6px">
+  <button class="btn s o" id="demo">Isi contoh: PAI Kelas 6 Bab 10</button>
+  <button class="btn s o" id="reset">Kosongkan formulir</button>
+ </div>
+</main>
+<footer>Isian tersimpan otomatis di perangkat ini dan tidak dikirim ke mana pun. Periksa kembali isi media buatan AI sebelum dipakai di kelas.</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ===================== DATA ===================== */
+const JENJANG={
+ TK:{l:'TK / RA / PAUD',kelas:['TK A (4–5 tahun)','TK B (5–6 tahun)'],fase:()=>'Fondasi'},
+ SD:{l:'SD / MI',kelas:['1','2','3','4','5','6'],fase:k=>k<=2?'A':k<=4?'B':'C'},
+ SMP:{l:'SMP / MTs',kelas:['7','8','9'],fase:()=>'D'},
+ SMA:{l:'SMA / MA',kelas:['10','11','12'],fase:k=>k==10?'E':'F'},
+ SMK:{l:'SMK / MAK',kelas:['10','11','12'],fase:k=>k==10?'E':'F'}
+};
+// tingkat: tk, sdr (SD 1-3), sdt (SD 4-6), smp, sma
+function tingkat(j,k){k=parseInt(k)||0;if(j==='TK')return'tk';if(j==='SD')return k<=3?'sdr':'sdt';if(j==='SMP')return'smp';return'sma'}
+const PROFIL={
+ tk:{bahasa:'kalimat sangat pendek (3–6 kata), kata yang akrab bagi anak usia dini, banyak gambar dan ikon; setiap teks punya tombol 🔊 dengar karena anak belum lancar membaca',font:'teks sangat besar (minimal 28px), tombol besar mudah disentuh jari kecil',soal:'berbasis gambar dan suara, pengamatan sederhana, mengenal, menunjuk, mencocokkan; tanpa esai tulis panjang',opsi:3,
+     sum:{pg:5,pgk:0,jodoh:5,isian:0,esai:0,bs:5},formatif:5},
+ sdr:{bahasa:'kalimat pendek dan sederhana, kosakata anak kelas rendah, contoh dari kehidupan sehari-hari anak; sediakan tombol 🔊 dengar pada petunjuk dan soal',font:'teks besar (minimal 20px), tombol besar',soal:'pemahaman dan penerapan sederhana dengan gambar; sebagian soal HOTS ringan (membandingkan, memilih sikap yang tepat)',opsi:3,
+     sum:{pg:5,pgk:3,jodoh:4,isian:5,esai:3,bs:0},formatif:8},
+ sdt:{bahasa:'bahasa yang ramah anak SD kelas tinggi, kalimat jelas, contoh dekat dengan kehidupan murid',font:'teks besar dan mudah dibaca (minimal 18px)',soal:'literasi, AKM, dan HOTS sesuai usia: stimulus teks pendek, gambar, tabel sederhana, atau kasus sehari-hari',opsi:4,
+     sum:{pg:5,pgk:5,jodoh:5,isian:5,esai:5,bs:0},formatif:10},
+ smp:{bahasa:'bahasa remaja yang komunikatif namun baku, penjelasan bernalar dengan contoh kontekstual',font:'teks jelas (minimal 17px)',soal:'literasi dan numerasi AKM serta HOTS (C4–C6): stimulus bacaan, data, grafik, studi kasus, menganalisis dan mengevaluasi',opsi:4,
+     sum:{pg:5,pgk:5,jodoh:5,isian:5,esai:5,bs:0},formatif:10},
+ sma:{bahasa:'bahasa akademik yang lugas, menuntut penalaran, argumentasi, dan keterkaitan dengan isu nyata',font:'teks jelas (minimal 16px)',soal:'HOTS (C4–C6) dan AKM tingkat lanjut: stimulus data, grafik, artikel, studi kasus dunia nyata atau dunia kerja, menyusun argumen',opsi:5,
+     sum:{pg:5,pgk:5,jodoh:5,isian:5,esai:5,bs:0},formatif:10}
+};
+const MAPEL=[
+ ['Pendidikan Agama Islam dan Budi Pekerti','agama'],['Al-Qur\u2019an Hadis','agama'],['Akidah Akhlak','agama'],['Fikih','agama'],['Sejarah Kebudayaan Islam','agama'],['Bahasa Arab','arab'],
+ ['Matematika','mat'],['IPAS (Ilmu Pengetahuan Alam dan Sosial)','sains'],['IPA','sains'],['Fisika','sains'],['Kimia','sains'],['Biologi','sains'],['Informatika','info'],
+ ['Bahasa Indonesia','bahasa'],['Bahasa Inggris','bahasa'],['Bahasa Daerah','bahasa'],
+ ['Pendidikan Pancasila','sosial'],['IPS','sosial'],['Sejarah','sosial'],['Geografi','sosial'],['Ekonomi','sosial'],['Sosiologi','sosial'],
+ ['Seni Budaya / Seni Rupa / Seni Musik','seni'],['PJOK','pjok'],['Prakarya / Kewirausahaan','seni'],
+ ['Mata pelajaran kejuruan (SMK)','kejuruan'],['Tema / Kegiatan TK','tk'],['Lainnya…','lain']
+];
+// Game library. g: groups where recommended ('*' = all). tk: suitable for TK/SD low
+const GAMES=[
+ {id:'flip',em:'🃏',n:'Matching Flipcard',d:'balik dua kartu dan cocokkan pasangan istilah dan arti, atau gambar dan nama',g:'*',tk:1},
+ {id:'mystery',em:'🎁',n:'Mystery Box',d:'pilih kotak misteri berisi soal atau bonus bintang',g:'*',tk:1},
+ {id:'treasure',em:'🗺️',n:'Treasure Hunt',d:'buka peti harta karun di peta dengan menjawab soal',g:'*',tk:1},
+ {id:'balloon',em:'🎈',n:'Balloon Pop',d:'pecahkan balon yang berisi jawaban benar sebelum terbang',g:'*',tk:1},
+ {id:'sort',em:'🧺',n:'Sorting Game',d:'kelompokkan kartu ke keranjang kategori yang tepat',g:'*',tk:1},
+ {id:'drag',em:'✋',n:'Drag and Drop',d:'seret kata atau gambar ke tempat yang tepat pada bagan atau gambar',g:'*',tk:1},
+ {id:'catch',em:'🧺',n:'Catch the Answer',d:'tangkap jawaban benar yang jatuh dari atas dengan keranjang',g:'*',tk:1},
+ {id:'who',em:'🕵️',n:'Who Am I?',d:'tebak tokoh, benda, atau istilah dari petunjuk yang dibuka satu per satu',g:'agama,sosial,sains,bahasa,arab,seni,kejuruan',tk:0},
+ {id:'timeline',em:'⏳',n:'Timeline Challenge',d:'urutkan peristiwa atau langkah sesuai urutan yang benar',g:'agama,sosial,sains,info,kejuruan,pjok',tk:0},
+ {id:'mistake',em:'🔍',n:'Find the Mistake',d:'temukan kata atau langkah yang salah dalam teks, lalu perbaiki',g:'agama,bahasa,mat,sains,sosial,info,arab,kejuruan',tk:0},
+ {id:'detective',em:'🧐',n:'Digital Detective',d:'pecahkan kasus dengan mengumpulkan petunjuk dan menarik kesimpulan',g:'agama,sosial,sains,info,bahasa,kejuruan',tk:0},
+ {id:'story',em:'📖',n:'Story Adventure',d:'cerita bercabang; pilihan murid menentukan jalan cerita dan akhir kisah',g:'agama,sosial,bahasa,seni,pjok,tk',tk:1},
+ {id:'escape',em:'🚪',n:'Escape Room',d:'buka gembok ruangan dengan memecahkan beberapa teka-teki berurutan',g:'mat,sains,info,sosial,kejuruan',tk:0},
+ {id:'maze',em:'🌀',n:'Maze Adventure',d:'tuntun karakter keluar labirin; di tiap persimpangan jawab soal',g:'mat,sains,agama,tk',tk:1},
+ {id:'puzzle',em:'🧩',n:'Puzzle Gambar',d:'susun potongan gambar dari bab menjadi utuh, lalu jawab pertanyaan tentang gambar',g:'*',tk:1},
+ {id:'wordsearch',em:'🔤',n:'Word Search',d:'cari kata kunci yang tersembunyi di kotak huruf',g:'agama,bahasa,sains,sosial,arab,seni,pjok',tk:0},
+ {id:'tts',em:'✏️',n:'Teka-Teki Silang',d:'isi kotak mendatar dan menurun dari petunjuk',g:'agama,bahasa,sains,sosial,arab',tk:0},
+ {id:'ular',em:'🐍',n:'Ular Tangga',d:'lempar dadu, jawab soal di kotak tertentu untuk naik tangga',g:'agama,mat,sosial,pjok,tk',tk:1},
+ {id:'teksgambar',em:'🖼️',n:'Tebak Gambar',d:'tebak istilah atau konsep dari gambar yang dibuka bertahap',g:'agama,bahasa,arab,sains,tk',tk:1},
+ {id:'spin',em:'🎡',n:'Roda Putar',d:'putar roda untuk mendapat soal acak; cocok untuk kuis kelas di IFP',g:'*',tk:1},
+ {id:'cepat',em:'⚡',n:'Kuis Cepat Tepat',d:'jawab sebanyak mungkin dalam waktu terbatas, mode perorangan atau dua tim',g:'*',tk:0},
+ {id:'ayat',em:'📜',n:'Susun Ayat',d:'susun potongan ayat atau doa sesuai urutan yang benar, ada tombol dengar',g:'agama',tk:1},
+ {id:'surah',em:'🕋',n:'Tebak Nama Surah',d:'dengar atau baca potongan ayat, lalu tebak nama surahnya',g:'agama',tk:1},
+ {id:'masjid',em:'🕌',n:'Build a Mosque',d:'kumpulkan bagian masjid (kubah, menara, mihrab) dengan menjawab soal',g:'agama',tk:1},
+ {id:'hitung',em:'🔢',n:'Hitung Cepat',d:'selesaikan soal hitungan bertingkat sebelum waktu habis',g:'mat,sains,kejuruan',tk:1},
+ {id:'garis',em:'📏',n:'Lompat Garis Bilangan',d:'gerakkan karakter melompat di garis bilangan sesuai soal',g:'mat',tk:1},
+ {id:'pecahan',em:'🍕',n:'Pizza Pecahan',d:'potong dan warnai pizza untuk menunjukkan pecahan',g:'mat',tk:0},
+ {id:'grafik',em:'📊',n:'Detektif Grafik',d:'baca diagram atau grafik, lalu jawab pertanyaan data',g:'mat,sains,sosial,info',tk:0},
+ {id:'label',em:'🏷️',n:'Label Diagram',d:'tempel label pada bagian gambar (organ, alat, peta, mesin)',g:'sains,sosial,kejuruan,pjok,seni',tk:0},
+ {id:'lab',em:'🧪',n:'Lab Virtual',d:'lakukan percobaan sederhana: ubah variabel dan amati hasilnya',g:'sains,kejuruan',tk:0},
+ {id:'peta',em:'🗾',n:'Peta Interaktif',d:'ketuk lokasi yang tepat di peta sesuai pertanyaan',g:'sosial,sains',tk:0},
+ {id:'kalimat',em:'🧱',n:'Susun Kalimat',d:'susun kata acak menjadi kalimat yang benar',g:'bahasa,arab,tk',tk:1},
+ {id:'ejaan',em:'🐝',n:'Spelling Bee',d:'dengar kata, lalu ketik ejaannya dengan benar',g:'bahasa,arab',tk:0},
+ {id:'sikap',em:'🤝',n:'Pilih Sikapku',d:'hadapi situasi sehari-hari dan pilih sikap terbaik beserta alasannya',g:'agama,sosial,pjok,tk',tk:1},
+ {id:'robot',em:'🤖',n:'Algoritma Robot',d:'susun urutan perintah agar robot mencapai tujuan',g:'info,mat',tk:1},
+ {id:'irama',em:'🥁',n:'Tebak Irama dan Gerak',d:'dengar irama atau lihat gerak, lalu pilih nama yang tepat',g:'seni,pjok,tk',tk:1},
+ {id:'warna',em:'🎨',n:'Warnai dan Cocokkan',d:'warnai gambar sesuai instruksi atau angka',g:'tk,seni',tk:1}
+];
+const AR=[
+ {id:'arquiz',em:'🫧',n:'AR Gelembung Kuis',d:'gelembung berisi pilihan jawaban melayang di atas gambar kamera; pilih yang benar'},
+ {id:'artf',em:'✅',n:'AR Benar atau Salah',d:'pernyataan muncul, murid memilih gelembung BENAR atau SALAH'},
+ {id:'arcatch',em:'⭐',n:'AR Tangkap Bintang',d:'tangkap bintang berisi jawaban benar dengan gerakan tangan di depan kamera'}
+];
+const REC_COUNT={tk:8,sdr:12,sdt:13,smp:12,sma:10};
+const THEMES=[
+ {n:'Hijau–Biru–Kuning',c:['#1f9d55','#1556c4','#f5b800']},
+ {n:'Biru–Oranye',c:['#1565c0','#ef6c00','#ffca28']},
+ {n:'Ungu–Merah Muda',c:['#6a1b9a','#d81b60','#ffd54f']},
+ {n:'Merah–Kuning',c:['#c62828','#f9a825','#2e7d32']},
+ {n:'Toska–Ungu',c:['#00897b','#5e35b1','#ffb300']},
+ {n:'Biru Laut (SMA/SMK)',c:['#0d47a1','#00838f','#ffc107']}
+];
+const SOALTYPE=[
+ ['pg','Pilihan Ganda'],['pgk','Pilihan Ganda Kompleks (jawaban lebih dari satu)'],['jodoh','Menjodohkan'],['bs','Benar atau Salah'],['isian','Isian Singkat (jawaban angka bisa diketik)'],['esai','Uraian / Esai']
+];
+const SOALOPT=[
+ ['sama','Panjang pilihan jawaban sama atau hampir sama','agar kunci tidak mudah ditebak dari jawaban terpanjang',1],
+ ['acak','Posisi kunci jawaban tersebar acak','tidak selalu A atau jawaban yang sama',1],
+ ['literasi','Berbasis literasi (stimulus teks, gambar, tabel)','soal diawali bacaan atau data singkat',1],
+ ['akm','Model AKM','literasi membaca dan numerasi sesuai fase',1],
+ ['hots','HOTS','menganalisis, mengevaluasi, mencipta',1],
+ ['bahas','Pembahasan setelah menjawab','alasan jawaban benar ditampilkan',1]
+];
+const FITUR=[
+ ['lanjut','Lanjutkan, bukan mengulang','akun murid (nama, kelas, nomor absen) tersimpan; saat masuk lagi, progres dan nilai dilanjutkan',1],
+ ['bintang','Bintang, skor, dan level','setiap game dan asesmen memberi bintang yang terkumpul di Bintangku',1],
+ ['rekap','Rekap nilai guru (PIN)','tabel nilai semua murid yang mengerjakan di perangkat itu, bisa diunduh CSV',1],
+ ['lencana','Lencana penghargaan','empat lencana bertema materi',1],
+ ['sertifikat','Sertifikat digital','bisa dicetak atau disimpan PDF',1],
+ ['qr','QR code halaman','dibuat otomatis dari alamat halaman, juga untuk PNG QR',1],
+ ['bantuan','Tombol bantuan dan main ulang','di setiap game',1],
+ ['dengar','Tombol 🔊 dengar teks','membacakan materi dan soal (sangat membantu TK dan SD kelas rendah)',0],
+ ['offline','Bisa dipakai offline','setelah dibuka sekali, tanpa sumber dari internet',1],
+ ['ifp','Mode layar besar (IFP)','tombol dan teks membesar di layar kelas',1]
+];
+function sections(c){
+ const ag=c.grp==='agama'||c.grp==='arab';
+ return [
+  ['judul','Judul','halaman pembuka dan judul bab',1],
+  ['tujuan','Tujuan Pembelajaran','diambil dari buku',1],
+  ['adab',ag?'Muatan Adab':(c.islam?'Muatan Adab dan Nilai Islami':'Muatan Karakter'),ag?'adab dan akhlak yang terkait materi':'karakter dan sikap yang terkait materi',1],
+  ['iptek',c.grp==='bahasa'?'Muatan Iptek dan Literasi Digital':'Muatan Iptek','kaitan materi dengan ilmu pengetahuan dan teknologi',1],
+  ['peta','Peta Konsep','gambar dari buku dan versi interaktif',1],
+  ['kunci','Kata Kunci','istilah penting dan artinya',1],
+  ['pemantik','Pertanyaan Pemantik','pertanyaan pembuka rasa ingin tahu',1],
+  ['aktivitas','Aktivitasku','aktivitas dari buku, gambar dari bab, link video',1],
+  ['rangkuman','Rangkuman Materi','ringkasan isi bab',1],
+  ['formatif','Asesmen Formatif','latihan dengan umpan balik',1],
+  ['games','Games','game edukatif sesuai materi',1],
+  ['sumatif','Asesmen Sumatif','penilaian akhir bab',1],
+  ['refleksi','Refleksi','perasaan dan pemahaman murid',1],
+  ['lencana','Lencana / Sertifikat','penghargaan digital',1]
+ ];
+}
+
+/* ===================== STATE ===================== */
+const KEY='peracikPromptMI.v1';
+let S={};
+function defaults(){
+ return {mapel:MAPEL[0][0],mapelLain:'',jenjang:'SD',kelas:'6',fase:'C',kurikulum:'Kurikulum Merdeka',semester:'',bab:'',judul:'',sekolah:'',guru:'',islam:true,
+  secOn:{},secName:{},cover:'2',imgSrc:'pdf',sambutanOn:true,sambutan:'',sambutanEdited:false,
+  games:null,ar:['arquiz','artf'],gLevel:'3',gExtra:'',formatif:null,opsi:null,sum:null,soal:Object.fromEntries(SOALOPT.map(o=>[o[0],!!o[3]])),kktp:70,
+  theme:0,c1:'#1f9d55',c2:'#1556c4',c3:'#f5b800',karakter:'',fontLatin:'',fontArab:'',bahasa:'Bahasa Indonesia',vBenar:'',vSalah:'',vSuara:'',fit:Object.fromEntries(FITUR.map(f=>[f[0],!!f[3]])),pin:'1234',host:'vercel',proyek:'',
+  ai:'claude',mode:'tahap',step:1,out:0,_auto:{}};
+}
+function load(){
+ let d=defaults();
+ try{const h=location.hash.startsWith('#c=')?JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(3))))):null;if(h){d=Object.assign(d,h);history.replaceState(null,'',location.pathname);toast('Pengaturan dari link dimuat');return d}}catch(e){}
+ try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)d=Object.assign(d,s)}catch(e){}
+ return d;
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function mapelGroup(){const m=MAPEL.find(x=>x[0]===S.mapel);return m?m[1]:'lain'}
+function mapelName(){return S.mapel==='Lainnya…'?(S.mapelLain||'mata pelajaran'):S.mapel}
+function ctx(){const t=tingkat(S.jenjang,S.kelas);return{grp:mapelGroup(),t,P:PROFIL[t],islam:S.islam,ag:['agama','arab'].includes(mapelGroup())}}
+
+/* auto values that follow mapel/jenjang unless user edited */
+function autoVals(){
+ const c=ctx();
+ const kar=S.islam?'murid kartun berseragam sekolah, putra berpeci dan putri berkerudung, wajah ceria':'murid kartun berseragam sekolah, wajah ceria';
+ const fl=c.t==='tk'||c.t==='sdr'?'Andika atau Nunito (huruf jelas untuk anak)':c.t==='sdt'?'Baar Sophia (cadangan Nunito)':'Nunito atau Poppins';
+ const fa='LPMQ Isep Misbah (cadangan Amiri)';
+ const vb=c.ag||S.islam?'Good job!, Great!, Wonderful!, صَحِيْحْ':(S.bahasa.includes('Inggris')||c.grp==='bahasa'&&S.mapel.includes('Inggris')?'Good job!, Great!, Wonderful!, Excellent!':'Hebat!, Good job!, Great!, Luar biasa!');
+ const vs=c.ag||S.islam?'Try again!, Nice try!, خَطَأْ':'Coba lagi!, Try again!, Nice try!';
+ const sv=c.t==='tk'||c.t==='sdr'?'tinggi, ceria, dan pelan seperti guru muda yang ramah; pakai suara Google bila tersedia':'tinggi dan ceria seperti guru laki-laki muda sekitar 20 tahun; pakai suara Google US bila tersedia';
+ return {karakter:kar,fontLatin:fl,fontArab:fa,vBenar:vb,vSalah:vs,vSuara:sv,sambutan:sambutanDefault()};
+}
+function sambutanDefault(){
+ const c=ctx();
+ const salam=S.islam||c.ag;
+ const anak=c.t==='smp'||c.t==='sma'?'Teman-teman hebat':'Anak-anak hebat';
+ return (salam?'ٱلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ ٱللّٰهِ وَبَرَكَاتُهُ\n':'Halo, selamat datang!\n')+
+ '🌟 Selamat datang di pelajaran [MAPEL]! 🌟\n'+anak+', siapkah kalian memulai petualangan belajar yang menyenangkan?\nBersama-sama kita belajar [JUDUL].\nMari belajar dengan hati yang gembira, penuh rasa ingin tahu, dan semangat untuk menjadi pribadi yang lebih baik setiap hari.'+
+ (salam?'\nBerilmu, berakhlak mulia, dan menebar kebaikan. 💚\nYuk, kita mulai dengan membaca basmalah!\nبِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ':'\nYuk, kita mulai belajar!');
+}
+function recGames(){
+ const c=ctx();const n=REC_COUNT[c.t];
+ const low=c.t==='tk'||c.t==='sdr';
+ const g=c.t==='tk'?'tk':c.grp;
+ let pool=GAMES.filter(x=>(x.g==='*'||x.g.split(',').includes(g)||(c.islam&&x.g.split(',').includes('agama')&&['ayat','sikap'].includes(x.id)&&c.grp!=='mat'))&&(!low||x.tk));
+ // campur: sekitar 60% game khusus mapel, sisanya game umum
+ const sp=pool.filter(x=>x.g!=='*'),un=pool.filter(x=>x.g==='*');
+ const k=Math.min(sp.length,Math.ceil(n*0.6));
+ const pick=[...sp.slice(0,k),...un.slice(0,n-k)];
+ if(pick.length<n)pick.push(...sp.slice(k,k+n-pick.length));
+ return pick.map(x=>x.id);
+}
+function applyAuto(force){
+ const a=autoVals();
+ for(const k in a){if(force||!S._auto[k]||!S[k])S[k]=a[k]}
+ const c=ctx();
+ if(force||S.opsi==null)S.opsi=String(c.P.opsi);
+ if(force||S.sum==null)S.sum=Object.assign({},c.P.sum);
+ if(force||S.formatif==null)S.formatif=c.P.formatif;
+ if(force||S.games==null)S.games=recGames();
+ if(c.t==='tk'||c.t==='sdr'){if(force)S.fit.dengar=true}
+}
+
+/* ===================== RENDER FORM ===================== */
+const STEPN=['Identitas','Bagian','Games','Asesmen','Tampilan & Fitur','Prompt'];
+function renderSteps(){
+ $('#steps').innerHTML=STEPN.map((n,i)=>`<button data-s="${i+1}" class="${S.step===i+1?'on':S.step>i+1?'done':''}"><span class="n">${S.step>i+1?'✓':i+1}</span>${n}</button>`).join('');
+ $$('#steps button').forEach(b=>b.onclick=()=>goStep(+b.dataset.s));
+ $$('.step').forEach(s=>s.classList.toggle('hide',+s.dataset.step!==S.step));
+ const on=$('#steps .on');if(on)on.scrollIntoView({block:'nearest',inline:'center'});
+}
+function goStep(n){S.step=Math.max(1,Math.min(6,n));save();renderSteps();if(S.step===6)renderOut();window.scrollTo({top:0,behavior:'smooth'})}
+
+function fillSelects(){
+ $('#mapel').innerHTML=MAPEL.map(m=>`<option>${esc(m[0])}</option>`).join('');
+ $('#jenjang').innerHTML=Object.entries(JENJANG).map(([k,v])=>`<option value="${k}">${v.l}</option>`).join('');
+}
+function fillKelas(){
+ const J=JENJANG[S.jenjang];
+ $('#kelas').innerHTML=J.kelas.map(k=>`<option value="${esc(k)}">${S.jenjang==='TK'?esc(k):'Kelas '+k}</option>`).join('');
+ if(!J.kelas.includes(S.kelas))S.kelas=J.kelas[S.jenjang==='SD'?3:0];
+ $('#kelas').value=S.kelas;
+}
+const SIMPLE=['mapel','mapelLain','jenjang','fase','kurikulum','semester','bab','judul','sekolah','guru','cover','imgSrc','gLevel','gExtra','kktp','c1','c2','c3','karakter','fontLatin','fontArab','bahasa','vBenar','vSalah','vSuara','pin','host','proyek','ai','mode','sambutan','formatif','opsi'];
+function writeForm(){
+ SIMPLE.forEach(k=>{const el=$('#'+k);if(el&&S[k]!=null)el.value=S[k]});
+ fillKelas();
+ $('#islam').checked=S.islam;$('#sambutanOn').checked=S.sambutanOn;
+ $('#mapelLainWrap').classList.toggle('hide',S.mapel!=='Lainnya…');
+ const c=ctx();
+ $('#fontArabWrap').classList.toggle('hide',!(c.ag||S.islam));
+ $('#islamWrap').classList.toggle('hide',c.ag);
+ renderSecs();renderGames();renderSum();renderSoalOpt();renderThemes();renderFit();markChk();
+}
+function renderSecs(){
+ const L=sections(ctx());
+ $('#secList').innerHTML=L.map(([id,n,d,def])=>{const on=S.secOn[id]??!!def;return `<div class="chk ${on?'on':''}"><input type="checkbox" data-sec="${id}" ${on?'checked':''}><div style="flex:1"><input type="text" data-secn="${id}" value="${esc(S.secName[id]||n)}" style="margin:0;padding:6px 10px;font-weight:800"><span>${esc(d)}</span></div></div>`}).join('');
+ $$('[data-sec]').forEach(el=>el.onchange=()=>{S.secOn[el.dataset.sec]=el.checked;el.closest('.chk').classList.toggle('on',el.checked);save()});
+ $$('[data-secn]').forEach(el=>el.oninput=()=>{S.secName[el.dataset.secn]=el.value;save()});
+}
+function renderGames(){
+ const rec=recGames();
+ const c=ctx();const low=c.t==='tk'||c.t==='sdr';
+ const list=[...GAMES].sort((a,b)=>(rec.includes(b.id))-(rec.includes(a.id)));
+ $('#gameList').innerHTML=list.map(g=>`<label class="chk ${rec.includes(g.id)?'rec':''} ${S.games.includes(g.id)?'on':''}"><input type="checkbox" data-g="${g.id}" ${S.games.includes(g.id)?'checked':''}><div><b>${g.em} ${esc(g.n)}</b><span>${esc(g.d)}${low&&!g.tk?' · agak sulit untuk usia ini':''}</span></div></label>`).join('');
+ $('#arList').innerHTML=AR.map(g=>`<label class="chk ${S.ar.includes(g.id)?'on':''}"><input type="checkbox" data-ar="${g.id}" ${S.ar.includes(g.id)?'checked':''}><div><b>${g.em} ${esc(g.n)}</b><span>${esc(g.d)}</span></div></label>`).join('');
+ $$('[data-g]').forEach(el=>el.onchange=()=>{S.games=el.checked?[...new Set([...S.games,el.dataset.g])]:S.games.filter(x=>x!==el.dataset.g);el.closest('.chk').classList.toggle('on',el.checked);gcount();save()});
+ $$('[data-ar]').forEach(el=>el.onchange=()=>{S.ar=el.checked?[...new Set([...S.ar,el.dataset.ar])]:S.ar.filter(x=>x!==el.dataset.ar);el.closest('.chk').classList.toggle('on',el.checked);gcount();save()});
+ gcount();
+}
+function gcount(){$('#gCount').textContent=S.games.length+S.ar.length+(S.ar.length?` (${S.games.length} + ${S.ar.length} AR)`:'')}
+function renderSum(){
+ const t=$('#sumTbl');t.innerHTML='<tr><th>Bentuk soal</th><th>Jumlah</th></tr>'+SOALTYPE.map(([k,n])=>`<tr><td>${n}</td><td><input type="number" min="0" max="40" data-sum="${k}" value="${S.sum[k]||0}"></td></tr>`).join('');
+ $$('[data-sum]').forEach(el=>el.oninput=()=>{S.sum[el.dataset.sum]=Math.max(0,parseInt(el.value)||0);sumTot();save()});
+ sumTot();
+}
+function sumTot(){$('#sumTot').textContent=Object.values(S.sum).reduce((a,b)=>a+(+b||0),0)}
+function renderSoalOpt(){
+ $('#soalOpt').innerHTML=SOALOPT.map(([k,n,d])=>`<label class="chk ${S.soal[k]?'on':''}"><input type="checkbox" data-so="${k}" ${S.soal[k]?'checked':''}><div><b>${n}</b><span>${d}</span></div></label>`).join('');
+ $$('[data-so]').forEach(el=>el.onchange=()=>{S.soal[el.dataset.so]=el.checked;el.closest('.chk').classList.toggle('on',el.checked);save()});
+}
+function renderThemes(){
+ $('#themes').innerHTML=THEMES.map((t,i)=>`<label class="${S.theme===i?'on':''}"><input type="radio" name="th" value="${i}" ${S.theme===i?'checked':''}><span class="dots">${t.c.map(c=>`<i style="background:${c}"></i>`).join('')}</span>${t.n}</label>`).join('')+`<label class="${S.theme===-1?'on':''}"><input type="radio" name="th" value="-1" ${S.theme===-1?'checked':''}>🎨 Warna sendiri</label>`;
+ $$('[name=th]').forEach(el=>el.onchange=()=>{S.theme=+el.value;if(S.theme>=0){[S.c1,S.c2,S.c3]=THEMES[S.theme].c;['c1','c2','c3'].forEach(k=>$('#'+k).value=S[k])}renderThemes();save()});
+}
+function renderFit(){
+ $('#fitList').innerHTML=FITUR.map(([k,n,d])=>`<label class="chk ${S.fit[k]?'on':''}"><input type="checkbox" data-fit="${k}" ${S.fit[k]?'checked':''}><div><b>${n}</b><span>${d}</span></div></label>`).join('');
+ $$('[data-fit]').forEach(el=>el.onchange=()=>{S.fit[el.dataset.fit]=el.checked;el.closest('.chk').classList.toggle('on',el.checked);save()});
+}
+function markChk(){$$('.chk input[type=checkbox]').forEach(el=>el.closest('.chk').classList.toggle('on',el.checked))}
+
+function bind(){
+ SIMPLE.forEach(k=>{const el=$('#'+k);if(!el)return;const ev=el.tagName==='SELECT'||el.type==='color'?'change':'input';
+  el.addEventListener(ev,()=>{S[k]=el.type==='number'?(parseInt(el.value)||0):el.value;
+   if(k in autoVals())S._auto[k]=true; // tandai sudah diubah guru
+   if(['c1','c2','c3'].includes(k)){S.theme=-1;renderThemes()}
+   if(k==='mapel'||k==='jenjang'){onBasisChange(k)}
+   if(k==='judul'||k==='mapelLain'){}
+   if(k==='ai'||k==='mode')renderOut();
+   save()})});
+ $('#kelas').onchange=()=>{S.kelas=$('#kelas').value;onBasisChange('kelas');save()};
+ $('#islam').onchange=()=>{S.islam=$('#islam').checked;onBasisChange('islam');save()};
+ $('#sambutanOn').onchange=()=>{S.sambutanOn=$('#sambutanOn').checked;save()};
+ $$('.next').forEach(b=>b.onclick=()=>{if(S.step===1&&!validate1())return;goStep(S.step+1)});
+ $$('.prev').forEach(b=>b.onclick=()=>goStep(S.step-1));
+ $('#gRec').onclick=()=>{S.games=recGames();renderGames();save()};
+ $('#gNone').onclick=()=>{S.games=[];S.ar=[];renderGames();save()};
+ $('#copy').onclick=()=>copyText(currentText(),'Prompt disalin. Tempel ke AI pilihan Anda.');
+ $('#dl').onclick=download;
+ $('#share').onclick=()=>{const o=Object.assign({},S);delete o.step;delete o.out;const u=location.origin+location.pathname+'#c='+btoa(unescape(encodeURIComponent(JSON.stringify(o))));copyText(u,'Link pengaturan disalin. Bagikan ke rekan guru.')};
+ $('#print').onclick=()=>window.print();
+ $('#restart').onclick=()=>{S.bab='';S.judul='';S.step=1;save();writeForm();renderSteps();toast('Isi bab dan judul yang baru')};
+ $('#demo').onclick=()=>{S=Object.assign(defaults(),{mapel:MAPEL[0][0],jenjang:'SD',kelas:'6',fase:'C',bab:'10',judul:'Kisah Sahabat Nabi Muhammad',sekolah:'SD Islam Al Azhar',islam:true,proyek:'pai-kelas6-sekolahku'});applyAuto(true);writeForm();goStep(1);save();toast('Contoh dimuat')};
+ $('#reset').onclick=()=>{if(!confirm('Kosongkan semua isian?'))return;S=defaults();applyAuto(true);writeForm();goStep(1);save()};
+}
+function onBasisChange(k){
+ if(k==='jenjang'){fillKelas()}
+ const J=JENJANG[S.jenjang];S.fase=J.fase(parseInt(S.kelas));$('#fase').value=S.fase;
+ // reset nilai otomatis yang belum diubah guru
+ const a=autoVals();for(const x in a){if(!S._auto[x])S[x]=a[x]}
+ const c=ctx();S.opsi=String(c.P.opsi);S.sum=Object.assign({},c.P.sum);S.formatif=c.P.formatif;S.games=recGames();S.secName={};
+ S.fit.dengar=c.t==='tk'||c.t==='sdr';
+ writeForm();
+}
+function validate1(){
+ const miss=[];if(!S.judul.trim())miss.push('judul bab');if(S.mapel==='Lainnya…'&&!S.mapelLain.trim())miss.push('nama mapel');
+ if(miss.length){toast('Mohon isi '+miss.join(' dan '));$(S.judul.trim()?'#mapelLain':'#judul').focus();return false}return true;
+}
+
+/* ===================== PROMPT BUILDER ===================== */
+function list(arr){return arr.map((x,i)=>`${i+1}. ${x}`).join('\n')}
+function bul(arr){return arr.map(x=>`- ${x}`).join('\n')}
+function secNames(){const L=sections(ctx());return L.filter(([id,,,def])=>S.secOn[id]??!!def).map(([id,n])=>({id,n:S.secName[id]||n}))}
+function hasSec(id){return secNames().some(s=>s.id===id)}
+function secN(id){const s=secNames();const i=s.findIndex(x=>x.id===id);return i<0?null:`${i+1}. ${s[i].n}`}
+function kelasLabel(){return S.jenjang==='TK'?S.kelas:`kelas ${S.kelas}`}
+function ident(){
+ const J=JENJANG[S.jenjang];
+ return bul([
+  `Sekolah: ${S.sekolah||'(nama sekolah)'}`,
+  `Mata pelajaran: ${mapelName()}`,
+  `Jenjang dan kelas: ${J.l}, ${kelasLabel()}${S.fase?`, Fase ${S.fase}`:''}${S.semester?`, semester ${S.semester}`:''}`,
+  `Kurikulum: ${S.kurikulum}`,
+  `Bab: ${S.bab?'Bab '+S.bab+' · ':''}${S.judul||'(judul bab)'}`,
+  ...(S.guru?[`Guru: ${S.guru}`]:[])
+ ]);
+}
+function voices(s){return s.split(',').map(x=>x.trim()).filter(Boolean)}
+function brief(){
+ const c=ctx();const P=c.P;
+ const fonts=`huruf Latin memakai ${S.fontLatin}`+((c.ag||S.islam)?`, huruf Arab memakai ${S.fontArab}; bila font tidak bisa disematkan, tulis nama font itu paling depan di CSS lalu sematkan font cadangannya`:'; bila font tidak bisa disematkan, sediakan font cadangan');
+ return `PERAN
+Kamu adalah pengembang media pembelajaran digital interaktif sekaligus ${S.jenjang==='TK'?'guru '+JENJANG.TK.l:'guru '+mapelName()+' '+JENJANG[S.jenjang].l} yang berpengalaman dan kreatif.
+
+IDENTITAS
+${ident()}
+
+SUMBER MATERI
+- Sumber utama adalah file PDF buku (bab ${S.bab||'ini'}) yang saya lampirkan. Seluruh isi materi, contoh, dan soal WAJIB berdasarkan buku tersebut.
+- Bila PDF berupa hasil pindai (gambar), baca setiap halaman sebagai gambar.
+- Bila kamu menambahkan isi yang tidak ada di buku (misalnya Muatan Iptek, link video, atau contoh tambahan), beri tanda "[Tambahan – cek guru]" supaya saya bisa memeriksanya.
+- Jangan mengarang fakta, ayat, hadis, rumus, data, atau kutipan. Bila ragu, tulis apa adanya dari buku.
+
+BENTUK HASIL
+- Satu file HTML mandiri bernama index.html: semua CSS, JavaScript, gambar (base64), dan suara ada di dalam satu file.
+- Tanpa server, tanpa login ke layanan apa pun, dan tanpa library dari internet${S.fit.offline?'; harus tetap berjalan offline setelah dibuka':''}.
+- Responsif untuk HP, tablet, laptop, dan IFP (layar sentuh besar kelas).
+- Pisahkan DATA (isi materi, soal, game) dari MESIN (kode tampilan dan logika) dalam blok JavaScript yang jelas, agar mudah diperbarui untuk bab lain.
+
+GAYA DAN TAMPILAN
+- Pembaca: murid ${JENJANG[S.jenjang].l} ${kelasLabel()}. Bahasa: ${S.bahasa}; ${P.bahasa}.
+- Tulisan: ${P.font}; ${fonts}.
+- Warna cerah dengan warna utama ${S.c1}, warna kedua ${S.c2}, dan aksen ${S.c3}.
+- Karakter: ${S.karakter}, konsisten di seluruh halaman.
+- Petunjuk singkat dan jelas, efek suara dan animasi yang menyenangkan, tetapi tidak mengganggu.`;
+}
+function sambutanText(){return S.sambutan.replace(/\[JUDUL\]/g,S.judul||'materi bab ini').replace(/\[MAPEL\]/g,mapelName())}
+function feedbackRules(){
+ return bul([
+  `Jawaban benar: tampilkan dan ucapkan salah satu dari ${voices(S.vBenar).map(x=>`"${x}"`).join(', ')}. Pilih satu saja per game, bergantian antar-game.`,
+  `Jawaban salah: tampilkan dan ucapkan salah satu dari ${voices(S.vSalah).map(x=>`"${x}"`).join(', ')}. Pilih satu saja per game, bergantian antar-game.`,
+  `Nada suara: ${S.vSuara}. Gunakan Web Speech API (speechSynthesis) dengan bahasa yang sesuai tiap ucapan (en-US untuk bahasa Inggris, ar-SA untuk bahasa Arab, id-ID untuk bahasa Indonesia), pitch agak tinggi dan rate sedikit cepat; bila suara tidak tersedia, cukup tampilkan tulisan dan bunyi "ting" pendek dari Web Audio.`,
+  'Setiap jawaban langsung diberi umpan balik disertai penjelasan singkat mengapa benar atau salah.'
+ ]);
+}
+function t1(){
+ const c=ctx();const s=secNames().filter(x=>!['formatif','games','sumatif','refleksi','lencana'].includes(x.id));
+ const desc={
+  judul:`halaman pembuka: ${S.cover==='2'?'tampilkan 2 pilihan sampul buku dari PDF; sampul yang dipilih tampil BESAR':'tampilkan sampul buku dari PDF dalam ukuran BESAR'}, judul bab, gambar peta konsep yang diperkecil di samping judul, dan gambar murid dari bab di sisi kanan. ${S.jenjang==='TK'?'Ada pilihan avatar dan kolom nama yang mudah diisi (dibantu guru atau orang tua)':'Ada formulir masuk murid (nama, kelas, nomor absen)'} dan tombol "Mulai Belajar".`,
+  tujuan:'tujuan pembelajaran persis dari buku, dalam bentuk daftar bergambar ikon.',
+  adab:c.ag?'adab dan akhlak yang berkaitan dengan materi, dari buku, dengan contoh sikap sehari-hari murid.':(S.islam?'karakter dan nilai-nilai Islami yang berkaitan dengan materi, dengan contoh sikap sehari-hari murid.':'karakter dan sikap (misalnya dimensi profil lulusan) yang berkaitan dengan materi, dengan contoh sikap sehari-hari murid.'),
+  iptek:'kaitan materi dengan ilmu pengetahuan, teknologi, dan kehidupan nyata yang sesuai usia murid. Bagian ini biasanya tidak ada di buku, jadi beri tanda "[Tambahan – cek guru]".',
+  peta:'gambar peta konsep dari buku, ditambah versi interaktif (setiap kotak bisa diketuk untuk melihat penjelasan singkat).',
+  kunci:'kartu kata kunci dari buku yang bisa dibalik untuk melihat artinya'+(S.fit.dengar?', dengan tombol 🔊 dengar':'')+'.',
+  pemantik:'3 sampai 5 pertanyaan pemantik yang memancing rasa ingin tahu; murid bisa mengetik jawaban singkat.',
+  aktivitas:'aktivitas murid dari buku. Bila memakai gambar, ambil gambar dari bab tersebut. Bila perlu video, sertakan link video edukatif YouTube yang sesuai materi (judul dan nama kanal), dan beri tanda "[Tambahan – cek guru]".',
+  rangkuman:'rangkuman materi dari buku dalam poin-poin singkat dengan ikon, mudah dibaca ulang.'
+ };
+ const img=S.imgSrc==='pdf'
+  ?'Ambil gambar dari PDF: sampul buku, peta konsep, dan gambar murid atau ilustrasi kegiatan di setiap bagian. Potong (crop) gambarnya lalu sematkan sebagai base64, dengan ukuran file sewajarnya (lebar maksimal sekitar 900 px, format JPG/WebP). Bila kamu TIDAK BISA memotong gambar dari PDF, buat ilustrasi SVG atau emoji sebagai pengganti, beri setiap gambar id yang jelas, dan tuliskan daftar "Gambar yang perlu diganti guru" berisi id gambar dan nomor halaman buku.'
+  :'Buat ilustrasi sederhana sendiri (SVG atau emoji) yang sesuai materi, dengan id yang jelas agar mudah diganti gambar buku nanti.';
+ return `${brief()}
+
+=== TAHAP 1 DARI 4: KERANGKA DAN MATERI ===
+Buat file index.html berisi kerangka lengkap dan bagian materi berikut:
+
+${s.map(x=>`${secN(x.id)}\n   ${desc[x.id]||''}`).join('\n')}
+
+GAMBAR
+${img}
+
+${S.sambutanOn?`SAMBUTAN SUARA DI HALAMAN PEMBUKA
+- Saat link pertama kali dibuka, putar sambutan guru SEKALI (hanya suara, teks sambutan TIDAK ditampilkan di layar). Bila browser menahan suara otomatis, putar saat murid pertama kali menyentuh layar.
+- Sediakan tombol "🔊 Dengar sambutan" di samping "Mulai Belajar"; tombol berubah menjadi "⏹ Hentikan sambutan" saat diputar.
+- Suara langsung berhenti saat murid menekan "Mulai Belajar", dan tidak ada suara ajakan lain di halaman berikutnya.
+- Gunakan speechSynthesis id-ID (suara laki-laki bila tersedia)${S.islam||c.ag?'; kalimat berbahasa Arab dibaca dengan suara ar-SA':''}. Bila saya melampirkan rekaman MP3, sematkan rekaman itu sebagai pengganti suara mesin.
+- Teks sambutan:
+"""
+${sambutanText()}
+"""
+`:''}
+MESIN YANG DISIAPKAN SEKARANG (dipakai tahap berikutnya)
+${bul([
+ 'Navigasi tab di atas atau bawah layar: Materi, Aktivitasku, Rangkuman, Formatif, Games, Sumatif, Refleksi, Bintangku.',
+ ...(S.fit.lanjut?[(S.jenjang==='TK'?'Akun murid = nama + avatar.':'Akun murid = nama + kelas + nomor absen.')+' Simpan progres di localStorage per akun. Akun yang sama TIDAK mengulang dari awal tetapi MELANJUTKAN (tab terakhir, jawaban, skor, bintang).']:[]),
+ ...(S.fit.bintang?['Sistem skor dan bintang yang terkumpul di tab Bintangku.']:[]),
+ 'Fungsi suara umpan balik dan efek suara (aturan di bawah) agar bisa dipakai semua game dan asesmen.',
+ ...(S.fit.dengar?['Tombol 🔊 untuk membacakan teks materi dan soal (speechSynthesis id-ID).']:[]),
+ ...(S.fit.ifp?['Tombol "Layar Besar" untuk IFP: memperbesar teks dan tombol.']:[]),
+ 'Tempat kosong bertanda komentar <!-- SLOT:GAMES -->, <!-- SLOT:ASESMEN --> dan <!-- SLOT:REKAP --> untuk diisi pada tahap 2 dan 3.'
+])}
+
+ATURAN SUARA UMPAN BALIK
+${feedbackRules()}
+
+Setelah selesai, berikan file index.html lengkap, lalu tuliskan daftar singkat bagian yang sudah dibuat. Tunggu prompt TAHAP 2 dari saya.`;
+}
+function gameDesc(){
+ const all=[...S.games.map(id=>GAMES.find(g=>g.id===id)),].filter(Boolean);
+ return all.map((g,i)=>`${i+1}. ${g.n}: ${g.d}.`).join('\n');
+}
+function t2(){
+ const c=ctx();const n=S.games.length+S.ar.length;
+ const ar=S.ar.map(id=>AR.find(g=>g.id===id)).filter(Boolean);
+ return `=== TAHAP 2 DARI 4: GAMES ===
+Lanjutkan file index.html yang sama (jangan membuat ulang dari awal). Isi <!-- SLOT:GAMES --> dengan bagian "${(secN('games')||'Games')}" berisi ${n} game yang menarik untuk murid ${JENJANG[S.jenjang].l} ${kelasLabel()} agar tidak jenuh. Semua isi game diambil dari materi Bab ${S.bab||''} "${S.judul}".
+
+DAFTAR GAME
+${gameDesc()}
+${ar.length?ar.map((g,i)=>`${S.games.length+i+1}. ${g.n}: ${g.d}.`).join('\n'):''}
+${S.gExtra?`Tambahan dari guru: ${S.gExtra}`:''}
+Bila ada game yang tidak cocok dengan isi bab ini (misalnya bab tidak memuat ayat, peta, atau hitungan), ganti dengan game lain yang lebih sesuai dan sebutkan penggantinya.
+
+${ar.length?`GAME AUGMENTED REALITY (AR)
+- Sebelum bermain, murid memilih salah satu dari 2 cara:
+  a) Sentuh layar: ketuk gelembung jawaban (HP, tablet, IFP).
+  b) Jarak jauh: kamera depan menyala, murid berdiri di depan layar dan menunjuk atau melambaikan tangan ke gelembung, tahan sekitar 1 detik untuk memilih. Deteksi gerakan cukup dengan membandingkan perbedaan antar-frame video di canvas (tanpa library dari internet).
+- Bisa berpindah mode di tengah permainan. Bila kamera ditolak atau tidak ada, game tetap berjalan dengan latar warna.
+- Tuliskan pemberitahuan bahwa kamera hanya dipakai di perangkat dan tidak merekam atau mengirim gambar. Matikan kamera saat game ditutup.
+`:''}
+SETIAP GAME WAJIB PUNYA
+${bul([
+ 'Layar daftar game berupa kartu besar bergambar ikon, dengan status sudah dimainkan dan bintang yang diraih.',
+ 'Petunjuk bermain singkat (1–2 kalimat) sebelum mulai, dan tombol "❓ Bantuan" selama bermain.',
+ `Sistem skor, bintang (1–3), dan ${S.gLevel==='1'?'satu level':S.gLevel+' level (mudah, sedang'+(S.gLevel==='3'?', sulit':'')+')'}.`,
+ 'Umpan balik langsung disertai penjelasan jawaban.',
+ 'Efek suara dan animasi yang menyenangkan (confetti saat menang).',
+ 'Tombol "🔁 Main lagi" dan "Kembali ke daftar game"; soal diacak setiap main.',
+ 'Hasil terbaik tiap game tersimpan ke akun murid.',
+ 'Ukuran tombol dan teks nyaman untuk jari dan layar IFP.'
+])}
+
+ATURAN SUARA UMPAN BALIK (sama dengan tahap 1)
+${feedbackRules()}
+
+Setelah selesai, berikan file index.html lengkap yang sudah diperbarui. Tunggu prompt TAHAP 3.`;
+}
+function t3(){
+ const c=ctx();const so=S.soal;const sum=S.sum;const tot=Object.values(sum).reduce((a,b)=>a+(+b||0),0);
+ const op=+S.opsi;const L='ABCDE'.slice(0,op).split('').join(', ');
+ const rows=SOALTYPE.filter(([k])=>sum[k]>0).map(([k,n])=>{
+  const ex={pg:`${op} pilihan (${L})${so.sama?', panjang pilihan jawaban sama atau hampir sama':''}`,
+   pgk:`${op} pilihan${so.sama?' yang panjangnya sama atau hampir sama':''}, jawaban benar lebih dari satu; murid mencentang semua jawaban yang benar`,
+   jodoh:'pasangkan dengan cara menyeret atau memilih dari daftar',
+   bs:'murid memilih Benar atau Salah',
+   isian:'jawaban diketik; jawaban berupa angka HARUS bisa diketik (input angka), dan penilaian menerima variasi penulisan yang wajar (huruf besar/kecil, spasi)',
+   esai:'jawaban diketik; tampilkan rubrik dan contoh jawaban setelah dikirim; nilai esai otomatis dari kata kunci, dan guru bisa melihat jawabannya di rekap'}[k];
+  return `- ${sum[k]} ${n.replace(/ \(.*\)/,'')}: ${ex}`});
+ const char=[so.literasi&&'berbasis literasi (diawali stimulus teks, gambar, atau tabel dari materi)',so.akm&&'model AKM',so.hots&&'HOTS'].filter(Boolean);
+ const kar=[...(char.length?[`Semua soal ${char.join(', ')}, dengan tingkat yang sesuai: ${c.P.soal}.`]:[`Tingkat soal: ${c.P.soal}.`]),
+  ...(so.acak?['Sebarkan posisi kunci jawaban secara acak (tidak selalu A).']:[]),
+  ...(so.bahas?['Setelah menjawab, tampilkan pembahasan singkat.']:[])];
+ const blocks=[];
+ if(hasSec('formatif'))blocks.push(`${secN('formatif')}
+- ${S.formatif} soal latihan campuran (pilihan ganda dan benar-salah) per subbab, langsung diberi umpan balik dan penjelasan.
+- Murid boleh mencoba lagi; nilai tertinggi yang disimpan.`);
+ if(hasSec('sumatif'))blocks.push(`${secN('sumatif')} (${tot} butir)
+${rows.join('\n')}
+- ${kar.join('\n- ')}
+- Ada nomor soal yang bisa diklik, penanda soal yang belum dijawab, dan tombol "Kirim Jawaban" dengan konfirmasi.
+- Nilai 0–100 dihitung otomatis. Kunci jawaban tidak terlihat sebelum dikirim.
+- Sumatif dikerjakan sekali per akun; bila dibuka lagi, tampilkan hasil dan pembahasannya (tidak mengulang).`);
+ if(hasSec('refleksi'))blocks.push(`${secN('refleksi')}
+- Pilihan emoji perasaan, 3–4 pertanyaan refleksi singkat (apa yang dipahami, apa yang masih sulit, apa yang akan dilakukan), dan skala bintang pemahaman.`);
+ blocks.push(`${S.fit.bintang?'⭐ Bintangku\n- Ringkasan semua skor murid: formatif, setiap game, sumatif, refleksi, total bintang.':''}`);
+ if(hasSec('lencana')&&(S.fit.lencana||S.fit.sertifikat))blocks.push(`${secN('lencana')}
+${S.fit.lencana?'- 4 lencana digital dengan nama bertema materi bab ini (buat namanya sendiri), masing-masing punya syarat jelas (misalnya menyelesaikan formatif, bermain minimal 5 game, nilai sumatif ≥ '+S.kktp+', refleksi lengkap).':''}
+${S.fit.sertifikat?`- Sertifikat digital berisi nama murid, kelas, judul bab, nilai, tanggal, nama sekolah${S.guru?', dan nama guru '+S.guru:''}; muncul bila nilai sumatif ≥ ${S.kktp}; tombol "Cetak / Simpan PDF" (window.print dengan tata letak khusus cetak).`:''}`);
+ if(S.fit.rekap)blocks.push(`🔐 Rekap Nilai Seluruh Murid (untuk guru) di <!-- SLOT:REKAP -->
+- Dibuka dengan PIN guru: ${S.pin||'1234'}.
+- Tabel semua murid yang pernah mengerjakan di perangkat ini: nama, kelas, absen, nilai formatif, bintang game, nilai sumatif, refleksi, waktu terakhir. Bisa diurutkan dan dicari.
+- Tombol "Unduh CSV" (bisa dibuka di Excel) dan "Hapus semua data" dengan konfirmasi.
+- Tulis keterangan bahwa rekap hanya berisi murid yang mengerjakan di perangkat tersebut.`);
+ if(S.fit.qr)blocks.push(`📱 QR Code Halaman
+- Buat QR code dari alamat halaman (location.href) langsung di browser, dengan kode pembuat QR yang ditulis di dalam file (tanpa internet), dan tombol unduh PNG.`);
+ return `=== TAHAP 3 DARI 4: ASESMEN, REFLEKSI, DAN PENGHARGAAN ===
+Lanjutkan file index.html yang sama (jangan membuat ulang dari awal). Isi <!-- SLOT:ASESMEN --> dan <!-- SLOT:REKAP --> dengan bagian berikut. Semua soal diambil dari materi Bab ${S.bab||''} "${S.judul}".
+
+${blocks.filter(b=>b.trim()).join('\n\n')}
+
+ATURAN SUARA UMPAN BALIK (sama dengan tahap sebelumnya)
+${feedbackRules()}
+
+Setelah selesai, berikan file index.html lengkap yang sudah diperbarui. Tunggu prompt TAHAP 4.`;
+}
+function hostGuide(){
+ const p=S.proyek||'nama-proyek';const path=S.bab?`bab${S.bab}`:'bab';
+ const g={
+  vercel:`Terbitkan di Vercel dengan nama proyek "${p}". Buat folder ${path}/ berisi index.html sehingga alamatnya https://${p}.vercel.app/${path}/ (bab lain di folder berbeda, tanpa mengubah folder bab yang sudah terbit). Bila kamu bisa menerbitkan langsung, lakukan. Bila tidak, tuliskan langkah singkat untuk guru: (1) masuk vercel.com, (2) buat proyek baru dari repositori GitHub atau seret folder proyek ke Vercel, (3) salin link-nya.`,
+  netlify:`Terbitkan di Netlify dengan nama situs "${p}". Tuliskan langkah singkat untuk guru: buka app.netlify.com/drop, seret folder yang berisi folder ${path}/ dan index.html, lalu ganti nama situs menjadi ${p}. Alamatnya https://${p}.netlify.app/${path}/.`,
+  github:`Terbitkan di GitHub Pages dengan repositori "${p}". Tuliskan langkah singkat untuk guru: buat repositori, unggah folder ${path}/ berisi index.html, aktifkan Settings > Pages, lalu salin link-nya.`,
+  file:'Tidak perlu diterbitkan. Pastikan file index.html bisa dibuka langsung dari HP atau laptop (klik dua kali) dan dibagikan lewat WhatsApp atau Google Drive.'
+ };
+ return g[S.host];
+}
+function t4(){
+ return `=== TAHAP 4 DARI 4: GABUNG, PERIKSA, DAN TERBITKAN ===
+Gabungkan semua tahap menjadi satu file index.html final, lalu periksa dengan daftar berikut dan PERBAIKI bila ada yang belum terpenuhi:
+
+${list([
+ `Semua bagian ada dan urut: ${secNames().map(s=>s.n).join(', ')}.`,
+ 'Tidak ada error JavaScript; setiap tombol, tab, game, dan soal berfungsi; tidak ada teks "lorem ipsum" atau isi kosong.',
+ `Isi sesuai buku Bab ${S.bab||''} "${S.judul}"; tambahan di luar buku diberi tanda "[Tambahan – cek guru]".`,
+ 'Kunci jawaban benar, posisi kunci tersebar acak, dan pilihan jawaban sama panjang (bila diminta).',
+ `Jumlah soal sumatif tepat ${Object.values(S.sum).reduce((a,b)=>a+(+b||0),0)} butir sesuai komposisi; isian angka bisa diketik.`,
+ `Jumlah game tepat ${S.games.length+S.ar.length}${S.ar.length?' termasuk '+S.ar.length+' game AR dengan dua mode (sentuh layar dan jarak jauh)':''}.`,
+ ...(S.fit.lanjut?['Akun yang sama melanjutkan progres setelah halaman ditutup dan dibuka lagi.']:[]),
+ ...(S.sambutanOn?['Sambutan suara diputar sekali saat dibuka, ada tombol dengar, dan berhenti saat Mulai Belajar ditekan.']:[]),
+ 'Suara umpan balik benar dan salah bergantian antar-game.',
+ ...(S.fit.rekap?[`Rekap guru terbuka dengan PIN ${S.pin||'1234'} dan CSV bisa diunduh.`]:[]),
+ ...(S.fit.sertifikat?['Sertifikat bisa dicetak atau disimpan sebagai PDF.']:[]),
+ 'Tampilan rapi di HP (lebar 360 px), tablet, laptop, dan IFP.',
+ ...(S.fit.offline?['Tidak ada pemanggilan ke internet selain link video; halaman tetap jalan offline.']:[])
+])}
+
+PENERBITAN
+${hostGuide()}
+${S.fit.qr?`Buat juga gambar PNG QR code untuk link tersebut, berwarna gelap senada warna utama (${S.c1}), dengan judul "${mapelName()} ${S.jenjang==='TK'?S.kelas:'Kelas '+S.kelas}${S.bab?' – Bab '+S.bab:''}" dan judul bab di bawahnya, tanpa menuliskan teks link.`:''}
+
+HASIL AKHIR YANG SAYA TERIMA
+${list([
+ 'File index.html final (siap diunduh).',
+ ...(S.host!=='file'?['Link halaman yang sudah terbit, atau langkah menerbitkan bila kamu tidak bisa menerbitkan langsung.']:[]),
+ ...(S.fit.qr?['PNG QR code.']:[]),
+ 'Daftar isi yang perlu saya cek: semua bagian bertanda "[Tambahan – cek guru]", gambar pengganti, dan link video.'
+])}`;
+}
+function tSatu(){
+ const strip=s=>s.replace(/\n*Setelah selesai, berikan file[^\n]*$/,'').replace(/^=== TAHAP \d DARI 4: /m,'=== BAGIAN: ');
+ return `${strip(t1()).replace(/Setelah selesai[^]*$/,'')}
+${strip(t2())}
+
+${strip(t3())}
+
+${t4().replace('=== TAHAP 4 DARI 4: ','=== BAGIAN AKHIR: ')}
+
+Kerjakan semua bagian di atas sekaligus menjadi satu file index.html. Bila jawabanmu terpotong karena terlalu panjang, berhenti di akhir bagian yang utuh dan tulis "LANJUT?"; saya akan membalas "lanjut".`.replace(/Lanjutkan file index\.html yang sama \(jangan membuat ulang dari awal\)\. /g,'').replace(/\n{3,}/g,'\n\n');
+}
+function outputs(){
+ if(S.mode==='satu')return[['Prompt lengkap',tSatu()]];
+ return[['Tahap 1 · Materi',t1()],['Tahap 2 · Games',t2()],['Tahap 3 · Asesmen',t3()],['Tahap 4 · Gabung & Terbit',t4()]];
+}
+function currentText(){const o=outputs();return o[Math.min(S.out,o.length-1)][1]}
+const AITIP={
+ claude:'Di Claude, aktifkan fitur membuat dan mengedit file (code execution) bila tersedia di Pengaturan, agar Claude bisa memotong gambar dari PDF dan memberi file HTML yang bisa diunduh.',
+ gemini:'Di Gemini, pilih mode Canvas bila tersedia agar hasil HTML bisa dilihat dan diunduh. Bila PDF terlalu besar, unggah halaman bab yang diperlukan saja.',
+ chatgpt:'Di ChatGPT, unggah PDF lalu minta hasil berupa file index.html yang bisa diunduh, atau gunakan Canvas bila tersedia.',
+ lain:'Pastikan AI yang dipakai bisa membaca PDF dan menuliskan kode HTML panjang. Bila jawaban terpotong, balas "lanjutkan".'
+};
+function renderOut(){
+ const o=outputs();S.out=Math.min(S.out,o.length-1);
+ $('#outTabs').innerHTML=o.map(([n],i)=>`<button class="${i===S.out?'on':''}" data-o="${i}">${n}</button>`).join('');
+ $$('[data-o]').forEach(b=>b.onclick=()=>{S.out=+b.dataset.o;save();renderOut()});
+ const txt=o[S.out][1];$('#out').textContent=txt;
+ $('#outMeta').textContent=`${txt.length.toLocaleString('id-ID')} karakter · sekitar ${Math.round(txt.split(/\s+/).length).toLocaleString('id-ID')} kata`;
+ const tahap=S.mode==='tahap';
+ $('#howto').innerHTML=`<b>Cara pakai</b><ol>
+  <li>Siapkan PDF buku bab ${esc(S.bab||'yang dipilih')}. Bila PDF sangat besar, potong menjadi halaman bab itu saja.</li>
+  <li>Buka ${({claude:'Claude',gemini:'Gemini',chatgpt:'ChatGPT',lain:'AI pilihan Anda'})[S.ai]}, mulai percakapan baru, lampirkan PDF${S.sambutanOn?' (dan rekaman suara sambutan bila ada)':''}.</li>
+  ${tahap?'<li>Salin <b>Tahap 1</b>, tempel, kirim. Setelah selesai, lanjutkan Tahap 2, 3, dan 4 <b>di percakapan yang sama</b>.</li>':'<li>Salin prompt lengkap, tempel, dan kirim. Bila terpotong, balas "lanjut".</li>'}
+  <li>Unduh file index.html, coba di HP dan laptop, lalu cek bagian bertanda "[Tambahan – cek guru]".</li>
+ </ol><div style="margin-top:6px">💡 ${AITIP[S.ai]}</div>`;
+ renderSummary();
+}
+function renderSummary(){
+ const tot=Object.values(S.sum).reduce((a,b)=>a+(+b||0),0);
+ const rows=[['Mapel',mapelName()],['Jenjang',`${JENJANG[S.jenjang].l}, ${kelasLabel()}, Fase ${S.fase}`],['Bab',`${S.bab?'Bab '+S.bab+' · ':''}${S.judul||'–'}`],['Sekolah',S.sekolah||'–'],['Bagian',secNames().length+' bagian'],['Games',`${S.games.length} game + ${S.ar.length} AR`],['Sumatif',`${tot} butir, ${S.opsi} pilihan`],['Penerbitan',S.host==='file'?'File HTML saja':`${S.host} · ${S.proyek||'(nama proyek belum diisi)'}`]];
+ $('#sum').innerHTML=rows.map(([a,b])=>`<div><b>${a}</b><span>${esc(b)}</span></div>`).join('');
+}
+function download(){
+ const o=S.mode==='satu'?outputs():outputs();
+ const head=`PROMPT MEDIA INTERAKTIF\n${mapelName()} · ${JENJANG[S.jenjang].l} ${kelasLabel()} · ${S.bab?'Bab '+S.bab+' · ':''}${S.judul}\nDibuat dengan Peracik Prompt Media Interaktif\n\n`;
+ const body=o.map(([n,t])=>`##########  ${n.toUpperCase()}  ##########\n\n${t}`).join('\n\n\n');
+ const blob=new Blob([head+body],{type:'text/plain;charset=utf-8'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+ a.download=`Prompt_${mapelName().split(/[ /(]/)[0]}_${S.jenjang}${String(S.kelas).replace(/\W+/g,'')}_Bab${S.bab||''}.txt`.replace(/\s+/g,'_');
+ document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+}
+async function copyText(t,msg){
+ try{await navigator.clipboard.writeText(t)}catch(e){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(_){}ta.remove()}
+ toast(msg);
+}
+let tT;function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>el.classList.remove('on'),2600)}
+
+/* ===================== INIT ===================== */
+S=load();
+fillSelects();
+applyAuto(false);
+if(S.theme>=0&&THEMES[S.theme])[S.c1,S.c2,S.c3]=THEMES[S.theme].c;
+writeForm();
+bind();
+renderSteps();
+if(S.step===6)renderOut();
+</script>
+</body>
+</html>
