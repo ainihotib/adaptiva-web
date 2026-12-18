@@ -159,7 +159,7 @@ h1,h2,h3,h4{font-family:'Baar Sophia','Baloo 2','Nunito',sans-serif}
 </style>
 </head><body>
 <div class="gate" id="gate"><div class="box">
-<div class="samb" id="sambutan">
+<div class="samb" id="sambutan" style="display:none">
 <div class="ar">ٱلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ ٱللّٰهِ وَبَرَكَاتُهُ</div>
 <h3>🌟 Selamat Datang di Pelajaran Pendidikan Agama Islam dan Budi Pekerti! 🌟</h3>
 <p>Anak-anak hebat, siapkah kalian memulai petualangan belajar yang menyenangkan?</p>
@@ -2795,7 +2795,7 @@ function go(id){$$('.tab').forEach(t=>t.classList.toggle('on',t.id==='t-'+id));$
  if(id==='rekap')renderRekap();if(id==='games'&&!G)showGameList();window.scrollTo({top:0,behavior:'smooth'});if(S){S.tab=id;save()}}
 function initImages(){['gCover:cover','gPk:pk','gS1:murid','gS2:murid2','gS3:empat','hPk:pk','hS1:murid2','hS2:empat','imgPk:pk','mM:murid','mF:murid','mR:murid','mG:murid','mS:murid','mRf:murid','mB:murid'].forEach(p=>{const[a,b]=p.split(':');$('#'+a).src=IMG[b]})}
 function buildNav(){$('#nav').innerHTML=TABS.map(t=>`<button data-t="${t[0]}">${t[1]}</button>`).join('');$$('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.t));$$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go))}
-function startUser(n,k){const id=uidOf(n,k);let resumed=false;if(DB[id]){S=DB[id];resumed=true}else S=newRec(n,k);save();$('#gate').style.display='none';renderAll();go(resumed&&S.tab?S.tab:'materi');welcome(resumed?S.name:null,!resumed);toast(resumed?'Selamat datang kembali, '+S.name+'! Belajarmu dilanjutkan.':'Selamat belajar, '+S.name+'!')}
+function startUser(n,k){const id=uidOf(n,k);let resumed=false;if(DB[id]){S=DB[id];resumed=true}else S=newRec(n,k);save();$('#gate').style.display='none';if(window.SAMB_STOP)SAMB_STOP();renderAll();go(resumed&&S.tab?S.tab:'materi');toast(resumed?'Selamat datang kembali, '+S.name+'! Belajarmu dilanjutkan.':'Selamat belajar, '+S.name+'!')}
 function welcome(nm,full){if(!hasTTS)return;if(!nm&&window.SAMB_PLAYING&&SAMB_PLAYING())return;const t=nm?('Selamat datang kembali, '+nm+'. Ayo lanjutkan belajarmu.'):(full===false?'':'Assalamualaikum. Selamat datang di Pembelajaran Digital Interaktif PAI kelas 6, Bab 10, Kisah Sahabat Nabi Muhammad SAW. Ayo kita belajar bersama!');if(!t)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='id-ID';u.pitch=1.6;u.rate=1;const v=VOICES.find(x=>/Google Bahasa Indonesia/i.test(x.name))||VOICES.find(x=>x.lang.toLowerCase().startsWith('id'));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
 function initGate(){$('#gSpk').onclick=()=>window.SAMB_TOGGLE?SAMB_TOGGLE():welcome(null);$('#gGo').onclick=()=>{const n=$('#gName').value.trim(),k=$('#gKelas').value.trim();if(n.length<2||!k){$('#gErr').textContent='Isi nama dan kelasmu dulu ya.';return}$('#gErr').textContent='';startUser(n,k)};
  $('#gKelas').onkeydown=$('#gName').onkeydown=e=>{if(e.key==='Enter')$('#gGo').click()};
@@ -3142,7 +3142,7 @@ function stop(){if(au)au.pause();if(window._sambTTS){speechSynthesis.cancel();wi
 const EV=['pointerdown','keydown','touchstart'];
 function first(e){EV.forEach(t=>document.removeEventListener(t,first,true));if(played)return;if(e&&e.target&&(e.target.id==='sambBtn'||e.target.id==='gSpk'))return;played=true;play().catch(()=>{played=false})}
 if(btn)btn.addEventListener('click',()=>window.SAMB_TOGGLE());
-window.SAMB_TOGGLE=()=>{played=true;EV.forEach(t=>document.removeEventListener(t,first,true));if(window.SAMB_PLAYING())stop();else play().catch(()=>{})};
+window.SAMB_STOP=()=>{played=true;EV.forEach(t=>document.removeEventListener(t,first,true));stop()};window.SAMB_TOGGLE=()=>{played=true;EV.forEach(t=>document.removeEventListener(t,first,true));if(window.SAMB_PLAYING())stop();else play().catch(()=>{})};
 function start(){play().then(()=>{played=true}).catch(()=>{EV.forEach(t=>document.addEventListener(t,first,true))})}
 if(document.readyState==='complete')start();else window.addEventListener('load',start);
 })();
