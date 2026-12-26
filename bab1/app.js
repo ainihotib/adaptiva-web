@@ -5,14 +5,19 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const LS={g(k,d){try{return JSON.parse(localStorage.getItem('paq2b1_'+k))??d}catch(e){return d}},s(k,v){try{localStorage.setItem('paq2b1_'+k,JSON.stringify(v))}catch(e){}}};
 const acak=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 /* ---------- suara ---------- */
-const au=new Audio();let auBtn=null,AC=null,bisu=LS.g('bisu',false);
+const au=new Audio();let auBtn=null,AC=null,bisu=false; /* senyap hanya berlaku sampai halaman dibuka lagi */
+try{localStorage.removeItem('paq2b1_bisu')}catch(e){}
 au.onended=()=>{tandai(null);const f=au._f;au._f=null;f&&f()};
 function tandai(b){if(auBtn){auBtn.innerHTML=auBtn._h}auBtn=b;if(b){b._h=b.innerHTML;b.innerHTML='⏸️ Berhenti'}}
-function putar(p,b,sesudah){if(b&&auBtn===b){stopSuara();return Promise.resolve()}tandai(null);au.pause();au._f=sesudah||null;au.src=AS('audio/'+p+'.mp3');if(b)tandai(b);
- return au.play().catch(e=>{if(e.name!=='AbortError'){tandai(null)}throw e})}
-function stopSuara(){au.pause();au._f=null;tandai(null)}
+function putar(p,b,sesudah){if(b&&auBtn===b&&!au.paused&&au.readyState>2){stopSuara();return Promise.resolve()}tandai(null);au.pause();au.muted=false;au.volume=1;au._f=sesudah||null;const u=AS('audio/'+p+'.mp3'),n=au._n=(au._n||0)+1;au.src=u;if(b){if(bisu)suara(true);tandai(b)}
+ return au.play().catch(e=>{if(e.name==='AbortError'||n!==au._n)return;if(e.name==='NotAllowedError'||u.startsWith('data:')){gagalSuara(b,e);throw e}
+  /* berkas di simpanan peramban rusak atau jaringan putus: ambil langsung dari situs */
+  return fetch(u+'?ulang='+Date.now(),{cache:'reload'}).then(r=>{if(!r.ok)throw Error('http '+r.status);return r.blob()}).then(x=>{if(n!==au._n)return;au.src=URL.createObjectURL(x);return au.play()}).catch(e=>{if(n===au._n)gagalSuara(b,e);throw e})})}
+function gagalSuara(b,e){tandai(null);if(!b)return;$('#gs')?.remove();const d=document.createElement('div');d.id='gs';d.setAttribute('role','alert');d.textContent=e.name==='NotAllowedError'?'Ketuk tombol suara sekali lagi, ya.':'Suara belum bisa dimuat. Periksa internet, lalu coba lagi.';document.body.append(d);setTimeout(()=>d.remove(),4000)}
+function suara(nyala){bisu=!nyala;atas()}
+function stopSuara(){au._n=(au._n||0)+1;au.pause();au._f=null;tandai(null)}
 const ucap=(p,f)=>{if(bisu){f&&f();return}putar('n/'+p,null,f).catch(()=>{})};
-function nada(fs,d=.12,t='triangle',v=.16){if(bisu)return;try{AC=AC||new (window.AudioContext||webkitAudioContext)();if(AC.state==='suspended')AC.resume();fs.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+i*d;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d*1.7);o.connect(g).connect(AC.destination);o.start(s);o.stop(s+d*1.8)})}catch(e){}}
+function nada(fs,d=.12,t='triangle',v=.16){if(bisu)return;try{AC=AC||new (window.AudioContext||webkitAudioContext)();if(AC.state!=='running')AC.resume();fs.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+i*d;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d*1.7);o.connect(g).connect(AC.destination);o.start(s);o.stop(s+d*1.8)})}catch(e){}}
 const SFX={ok:()=>nada([523,659,784,1047]),no:()=>nada([311,233],.17,'sine'),tik:()=>nada([660],.05,'sine',.09),pop:()=>nada([900,300],.05,'square',.07),menang:()=>nada([523,659,784,1047,784,1047,1319],.13),dadu:()=>nada([300,420,360,480,400],.06,'square',.05)};
 /* ---------- lafaz ---------- */
 const polos=t=>t.replace(/[{}]/g,''),warna=t=>esc(t).replace(/\{/g,'<b>').replace(/\}/g,'</b>');
@@ -72,15 +77,16 @@ function sampul(){const p=LS.g('sampul',1),a=LS.g('akhir',{}),kl=['2A','2B','2C'
  <p class="pesan" role="alert"></p><button class="btn" style="width:100%">▶️ Mulai belajar</button>
  <p class="kecil">Tulis nama lengkap dan kelas yang sama setiap kali masuk, agar belajarmu berlanjut.</p></form></div>`;
  $$('[data-s]').forEach(b=>b.onclick=()=>{const v={fn:$('#fn').value,fk:$('#fk').value,fs:$('#fs').value};LS.s('sampul',+b.dataset.s);tandai(null);au.pause();sampul();for(const k in v)$('#'+k).value=v[k]});
- $('#samb').onclick=e=>{sudahSamb=true;putar('sambutan',e.currentTarget).catch(()=>{})};
+ $('#samb').onclick=e=>{sudahSamb=true;e.currentTarget.classList.remove('denyut');putar('sambutan',e.currentTarget).catch(()=>{})};
  $('.masuk').onsubmit=async e=>{e.preventDefault();const m=$('.pesan'),b=$('.masuk .btn:not(#samb)');if($('#fn').value.trim().length<2){m.textContent='Tulis nama lengkapmu dulu.';return}
   b.disabled=true;m.textContent='Sebentar ya …';const r=await masuk($('#fn').value,$('#fk').value,$('#fs').value);b.disabled=false;m.textContent=r}}
 let sudahSamb=false;
-function cobaSambutan(){putar('sambutan',$('#samb')).then(()=>sudahSamb=true).catch(()=>{tandai(null);const f=e=>{removeEventListener('pointerup',f,true);if(!sudahSamb&&!$('#sampul').hidden&&!e.target.closest('#samb,form .btn')){sudahSamb=true;putar('sambutan',$('#samb')).catch(()=>{})}};addEventListener('pointerup',f,true)})}
+function cobaSambutan(){putar('sambutan',$('#samb')).then(()=>sudahSamb=true).catch(()=>{$('#gs')?.remove();$('#samb').classList.add('denyut');const E=['pointerup','keydown'],f=e=>{if($('#sampul').hidden||sudahSamb||e.target.closest?.('#samb,form .btn:not(#samb)')){if($('#sampul').hidden||sudahSamb)E.forEach(x=>removeEventListener(x,f,true));return}
+ putar('sambutan',$('#samb')).then(()=>{sudahSamb=true;$('#samb').classList.remove('denyut');E.forEach(x=>removeEventListener(x,f,true))}).catch(()=>{$('#gs')?.remove()})};E.forEach(x=>addEventListener(x,f,true))})}
 /* ---------- menu ---------- */
 const TAB=[["mulai","🏠","Mulai"],["pemantik","💡","Pemantik"],["aktivitas","📖","Aktivitasku"],["rangkuman","📌","Rangkuman"],["formatif","📝","Formatif"],["game","🎮","Game"],["sumatif","🏆","Sumatif"],["refleksi","💭","Refleksi"],["sertifikat","🎖️","Sertifikat"],["bintang","⭐","Bintangku"],["rekap","📊","Rekap Guru"]];
-function atas(){if(!U)return;$('#atas').innerHTML=`<span class="nm">${esc(U.nama)} · ${esc(U.kelas)}</span><span id="stat"></span><span class="bt">⭐ ${bintang(S)}</span><button class="btn s p" id="bisu" aria-label="Suara permainan">${bisu?'🔇':'🔊'}</button><button class="btn s p" id="keluar">Keluar</button>`;status(stIkon);
- $('#bisu').onclick=()=>{bisu=!bisu;LS.s('bisu',bisu);stopSuara();atas()};$('#keluar').onclick=async()=>{stopSuara();clearTimeout(simpanT);await kirim();U=null;S=KOSONG();$('#app').hidden=true;$('#sampul').hidden=false;sampul();scrollTo(0,0)}}
+function atas(){if(!U)return;$('#atas').innerHTML=`<span class="nm">${esc(U.nama)} · ${esc(U.kelas)}</span><span id="stat"></span><span class="bt">⭐ ${bintang(S)}</span><button class="btn s ${bisu?'k':'p'}" id="bisu" aria-pressed="${bisu}" title="Suara otomatis">${bisu?'🔇':'🔊'} <span class="lb">Suara</span> ${bisu?'mati':'nyala'}</button><button class="btn s p" id="keluar">Keluar</button>`;status(stIkon);
+ $('#bisu').onclick=()=>{stopSuara();suara(bisu);if(!bisu)SFX.ok()};$('#keluar').onclick=async()=>{stopSuara();clearTimeout(simpanT);await kirim();U=null;S=KOSONG();$('#app').hidden=true;$('#sampul').hidden=false;sampul();scrollTo(0,0)}}
 function buka(t){if(!TAB.some(x=>x[0]===t))t='mulai';S.tab=t;simpan();stopSuara();$('#nav').innerHTML=TAB.map(x=>`<button data-t="${x[0]}" aria-current="${x[0]===t}"><span>${x[1]}</span>${x[2]}</button>`).join('');$$('#nav button').forEach(b=>b.onclick=()=>buka(b.dataset.t));
  const c=$('#nav [aria-current=true]');innerWidth<=860&&c.scrollIntoView({inline:'center',block:'nearest'});$('#isi').innerHTML='';HAL[t]($('#isi'));scrollTo({top:0,behavior:'instant'})}
 const kepala=(j,k,img)=>`<div class="kepala"><div><h1>${j}</h1><p>${k}</p></div><img src="${IMG(img)}" alt=""></div>`;

@@ -120,3 +120,6 @@ ol.tj{padding-left:1.7rem;margin:.3rem 0}ol.tj li{margin:.4rem 0;padding-left:.3
 @keyframes masuk{from{opacity:0}}
 .kunci button i{font-style:normal;display:inline-block;transition:transform .2s}.kunci button[aria-expanded=true]{background:var(--kn);color:#3d2c00}.kunci button[aria-expanded=true] i{transform:rotate(180deg)}
 .kkp{background:var(--knm);border-radius:.9rem;padding:.8rem 1rem;margin:.7rem 0;border:.14rem solid var(--kn);animation:masuk .2s}.kkp .lz{background:#fff}
+#gs{position:fixed;left:50%;bottom:6rem;transform:translateX(-50%);z-index:70;background:var(--nv);color:#fff;border-radius:1rem;padding:.7rem 1.2rem;font-weight:700;width:max-content;max-width:92vw;text-align:center}
+.denyut{animation:denyut 1.2s ease-in-out infinite}@keyframes denyut{50%{box-shadow:0 0 0 .6rem #ffc92888}}
+@media(max-width:860px){#atas #bisu{padding:.2rem .7rem;font-size:.85rem;white-space:nowrap}#bisu .lb{display:none}}
