@@ -27,9 +27,9 @@ function tanya(box,q,c){return new Promise(res=>{box.innerHTML=`<div class="tny"
   if(coba===1&&q.o.length>2){await c.umpan(false,q.h||'Perhatikan lagi, ya!','Coba lagi');sibuk=0}else{$$('[data-o]',box)[q.k].classList.add('ok');await c.umpan(false,q.p);res(0)}})})}
 /* bahan pertanyaan */
 const TANDA='Petunjuk: lihat tanda pada huruf sesudah alif. Apakah sukun atau tasydid?';
-function latSalah(id){const l=L[id][2];let m;if(L[id][1]==='S'&&(m=l.match(/^a\S{1,2}-(.+)$/)))return'al-'+m[1];if(L[id][1]==='Q'&&(m=l.match(/^al-(kh|sy|.)(.*)$/)))return'a'+m[1]+'-'+m[1]+m[2];return null}
+function latSalah(id){const l=L[id][2];let m;if(L[id][1]==='S'&&(m=l.match(/^a\S{1,2}-(.+)$/)))return'al-'+m[1];if(L[id][1]==='Q'&&(m=l.match(/^al-(kh|sy|gh|.)(.*)$/)))return'a'+m[1]+'-'+m[1]+m[2];return null}
 const BISA_LAT=Object.keys(L).filter(i=>latSalah(i)&&!/ /.test(L[i][2]));
-const ADAB_S=[["Sebelum membaca Al-Qur’an, kita sebaiknya dalam keadaan …",["suci (berwudu)","lapar","mengantuk"]],["Di manakah Al-Qur’an kita letakkan ketika duduk bersila?",["Di pangkuan atau tempat tinggi","Di lantai","Di bawah meja"]],["Kita memulai membaca Al-Qur’an dengan …",["ta‘awuz dan basmalah","bernyanyi","bertepuk tangan"]],["Ketika guru memberi contoh bacaan, kita …",["mengikuti dengan penuh perhatian","mengobrol","bermain"]]];
+const ADAB_S=[["Sebelum membaca Al-Qur’an, kita sebaiknya dalam keadaan …",["suci (berwudu)","lapar","mengantuk"]],["Di manakah Al-Qur’an kita letakkan ketika duduk bersila?",["Di pangkuan atau tempat tinggi","Di lantai","Di bawah meja"]],["Kita memulai membaca Al-Qur’an dengan …",["ta‘awudz dan basmalah","bernyanyi","bertepuk tangan"]],["Ketika guru memberi contoh bacaan, kita …",["mengikuti dengan penuh perhatian","mengobrol","bermain"]]];
 let adabKe=0;
 function buatSoal(lv,i){const r=(i+(Math.random()*2|0))%4;
  if(r===3){const a=ADAB_S[adabKe++%4],o=acak(a[1]);return{t:a[0],o,k:o.indexOf(a[1][0]),p:'Itulah adab sebelum membaca Al-Qur’an.',h:'Ingat adab membaca Al-Qur’an, ya!'}}

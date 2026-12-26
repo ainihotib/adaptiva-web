@@ -16,8 +16,8 @@ function nada(fs,d=.12,t='triangle',v=.16){if(bisu)return;try{AC=AC||new (window
 const SFX={ok:()=>nada([523,659,784,1047]),no:()=>nada([311,233],.17,'sine'),tik:()=>nada([660],.05,'sine',.09),pop:()=>nada([900,300],.05,'square',.07),menang:()=>nada([523,659,784,1047,784,1047,1319],.13),dadu:()=>nada([300,420,360,480,400],.06,'square',.05)};
 /* ---------- lafaz ---------- */
 const polos=t=>t.replace(/[{}]/g,''),warna=t=>esc(t).replace(/\{/g,'<b>').replace(/\}/g,'</b>');
-const sumber=id=>{const q=QINFO[id];if(!q)return'';const[s,a]=q.ref.split(':');return'QS '+SURAH[s]+': '+a};
-const btnDgr=(id,cls='')=>`<button class="btn s b ${cls}" data-q="${id}">🔊 ${QINFO[id]?'Dengarkan ayat':'Contoh bacaan'}</button>`;
+const sumber=id=>{const q=QINFO[id];if(!q)return'';const[s,a]=q.ref.split(':');return(q.mirip?'Kata serupa: ':'')+'QS '+SURAH[s]+': '+a};
+const btnDgr=(id,cls='')=>`<button class="btn s b ${cls}" data-q="${id}">🔊 Dengarkan ayat</button>`;
 function kartuL(id,o={}){const[t,j,l]=L[id];return`<div class="lz ${j[0]} ${o.main?'main':''}"><div class="ar">${warna(t)}</div>${o.lat===false?'':`<div class="lat" ${o.sembunyi?'hidden':''}>${esc(l)}</div>`}<div class="sr">${sumber(id)}</div>${btnDgr(id)}<div class="ar fr" data-fr="${id}" hidden></div></div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b){e.stopPropagation();const id=b.dataset.q;putar('q/'+id,b).catch(()=>{});const f=b.parentElement&&$('[data-fr]',b.parentElement);if(f&&QINFO[id]){f.textContent=QINFO[id].frag;f.hidden=false}return}
  const n=e.target.closest('[data-n]');if(n){putar('n/'+n.dataset.n,n).catch(()=>{})}
@@ -31,28 +31,26 @@ async function rpc(f,b){const c=new AbortController(),t=setTimeout(()=>c.abort()
 const KOSONG=()=>({v:1,game:{},form:{a:{}},sum:{a:{}},cek:{},ref:{},baca:{},tab:'mulai',t:0});
 let U=null,S=KOSONG(),simpanT=null;
 const kunciU=(n,k,s)=>[n.trim().replace(/\s+/g,' '),k.trim().toUpperCase(),s.trim().replace(/\s+/g,' ')].join('|').toLowerCase();
-async function hash(t){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=5381;for(const c of t)h=(h*33^c.charCodeAt())>>>0;return'd'+h}}
 function gabung(a,b){a={...KOSONG(),...a};b={...KOSONG(),...b};const[lama,baru]=(a.t||0)<(b.t||0)?[a,b]:[b,a],r={...lama,...baru};
  r.game={};for(const k of new Set([...Object.keys(a.game),...Object.keys(b.game)])){r.game[k]={};for(const l of[1,2,3]){const m=Math.max(a.game[k]?.[l]??-1,b.game[k]?.[l]??-1);if(m>=0)r.game[k][l]=m}}
  for(const k of['cek','baca','ref'])r[k]={...lama[k],...baru[k]};
  for(const k of['form','sum']){r[k]=a[k].ok&&!b[k].ok?a[k]:b[k].ok&&!a[k].ok?b[k]:a[k].ok?(a[k].w<=b[k].w?a[k]:b[k]):{...lama[k],...baru[k],a:{...lama[k].a,...baru[k].a}}}return r}
-function simpan(){S.t=Math.max(Date.now(),(S.t||0)+1);if(U){U.data=S;U.pinT=PIN; /* disimpan hanya sampai nilai terkirim */const a=LS.g('murid',{});a[U.kunci]=U;LS.s('murid',a);clearTimeout(simpanT);simpanT=setTimeout(kirim,1200)}atas()}
+function simpan(){S.t=Math.max(Date.now(),(S.t||0)+1);if(U){U.data=S;U.tunda=1; /* dilepas setelah nilai terkirim */const a=LS.g('murid',{});a[U.kunci]=U;LS.s('murid',a);clearTimeout(simpanT);simpanT=setTimeout(kirim,1200)}atas()}
 /* Simpan ke rekap guru. Bila perangkat lain sudah menyimpan lebih dulu, datanya digabung dulu. */
-async function setor(u){const pin=u.pinT||(u===U?PIN:null);if(!pin)return false;const r=await rpc('paq2_masuk',{p_nama:u.nama,p_kelas:u.kelas,p_sekolah:u.sekolah,p_pin:pin});if(!r.ok)return false;u.token=r.token;if((r.data.t||0)!==(u.dasar||0))terima(u,r.data);
- const t=u.data.t||0,h=await rpc('paq2_simpan',{p_token:u.token,p_data:u.data});if(!h.ok)return false;u.dasar=t;if((u.data.t||0)===t)delete u.pinT;return true}
+async function setor(u){const r=await rpc('paq2_masuk',{p_nama:u.nama,p_kelas:u.kelas,p_sekolah:u.sekolah,p_pin:null});if(!r.ok)return false;u.token=r.token;if((r.data.t||0)!==(u.dasar||0))terima(u,r.data);
+ const t=u.data.t||0,h=await rpc('paq2_simpan',{p_token:u.token,p_data:u.data});if(!h.ok)return false;u.dasar=t;if((u.data.t||0)===t){delete u.tunda;delete u.pinT;delete u.ph}return true}
 function terima(u,d){u.dasar=d.t||0;const g=gabung(u.data,d);g.t=Math.max(Date.now(),u.dasar+1);u.data=g;if(u===U)S=g}
-let PIN=null,sdgKirim=false,ulangi=false;
+let sdgKirim=false,ulangi=false;
 async function kirim(){if(!U)return;if(sdgKirim){ulangi=true;return}sdgKirim=true;const u=U;let ok;try{ok=await setor(u);status(ok?'☁️':'⚠️')}catch(e){status('📴')}
  const a=LS.g('murid',{});a[u.kunci]=u;LS.s('murid',a);sdgKirim=false;if(ulangi){ulangi=false;ok!==undefined&&kirim()}}
 let stIkon='';function status(i){stIkon=i;const e=$('#stat');if(e){e.textContent=i;e.title={'☁️':'Tersimpan di rekap guru','📴':'Tersimpan di perangkat ini. Akan dikirim saat ada internet.','⚠️':'Belum terkirim ke rekap. Silakan masuk ulang.'}[i]||''}}
 addEventListener('online',()=>{kirim();kirimTertunda()});
-async function kirimTertunda(){const a=LS.g('murid',{});for(const k in a){const u=a[k];if((U&&u.kunci===U.kunci)||!u.pinT)continue;try{await setor(u);const z=LS.g('murid',{});z[k]=u;LS.s('murid',z)}catch(e){return}}}
-async function masuk(nama,kelas,sekolah,pin){const k=kunciU(nama,kelas,sekolah),semua=LS.g('murid',{}),lok=semua[k],ph=await hash(k+pin);let r=null;
- try{r=await rpc('paq2_masuk',{p_nama:nama,p_kelas:kelas,p_sekolah:sekolah,p_pin:pin})}catch(e){}
- if(r&&!r.ok)return{pin:'PIN belum cocok. Coba ingat lagi, atau minta bantuan guru.',kunci:'Terlalu banyak salah PIN. Tunggu 5 menit, lalu coba lagi.',isian:'Periksa lagi nama, kelas, dan 4 angka PIN.',penuh:'Daftar murid sudah penuh. Beri tahu guru.',ulang:'Coba tekan Masuk sekali lagi.'}[r.sebab]||'Belum berhasil masuk.';
- if(!r&&lok&&lok.ph!==ph)return'PIN belum cocok. Coba ingat lagi, atau minta bantuan guru.';
- U={kunci:k,nama:nama.trim().replace(/\s+/g,' '),kelas:kelas.trim().toUpperCase(),sekolah:sekolah.trim(),ph,token:r?r.token:lok?.token||null,dasar:r?r.data.t||0:lok?.dasar||0};PIN=pin;
- S=gabung(lok&&(!r||lok.ph===ph)?lok.data:KOSONG(),r?r.data:KOSONG());const lama=S.t>0;if(S.t<=U.dasar)S.t=U.dasar;LS.s('akhir',{nama:U.nama,kelas:U.kelas,sekolah:U.sekolah});status(r?'☁️':'📴');
+async function kirimTertunda(){const a=LS.g('murid',{});for(const k in a){const u=a[k];if((U&&u.kunci===U.kunci)||!(u.tunda||u.pinT))continue;try{await setor(u);const z=LS.g('murid',{});z[k]=u;LS.s('murid',z)}catch(e){return}}}
+async function masuk(nama,kelas,sekolah){const k=kunciU(nama,kelas,sekolah),semua=LS.g('murid',{}),lok=semua[k];let r=null;
+ try{r=await rpc('paq2_masuk',{p_nama:nama,p_kelas:kelas,p_sekolah:sekolah,p_pin:null})}catch(e){}
+ if(r&&!r.ok)return{isian:'Periksa lagi nama dan kelasmu.',penuh:'Daftar murid sudah penuh. Beri tahu guru.',ulang:'Coba tekan Masuk sekali lagi.'}[r.sebab]||'Belum berhasil masuk.';
+ U={kunci:k,nama:nama.trim().replace(/\s+/g,' '),kelas:kelas.trim().toUpperCase(),sekolah:sekolah.trim(),token:r?r.token:lok?.token||null,dasar:r?r.data.t||0:lok?.dasar||0};
+ S=gabung(lok?lok.data:KOSONG(),r?r.data:KOSONG());const lama=S.t>0;if(S.t<=U.dasar)S.t=U.dasar;LS.s('akhir',{nama:U.nama,kelas:U.kelas,sekolah:U.sekolah});status(r?'☁️':'📴');
  $('#sampul').hidden=true;$('#app').hidden=false;stopSuara();simpan();buka(S.tab||'mulai');ucap(lama?'lanjut':'baru');return''}
 /* ---------- nilai ---------- */
 const bin=s=>s>=100?3:s>=80?2:s>=60?1:0;
@@ -68,21 +66,21 @@ function sampul(){const p=LS.g('sampul',1),a=LS.g('akhir',{}),kl=['2A','2B','2C'
  <div class="jd">Bab 1<br>Membaca Alif Lam, Wawu, dan Ya</div><img class="ob" src="${IMG('ombak_bawah')}" alt=""></div>
  <div><div class="pilihsampul" role="group" aria-label="Pilih sampul"><button data-s="1" aria-pressed="${p===1}">📘 Sampul 1</button><button data-s="2" aria-pressed="${p===2}">📗 Sampul 2</button></div>
  <form class="masuk"><h1>Selamat Datang! 🌟</h1><button type="button" class="btn k" id="samb" style="width:100%">🔊 Dengar sambutan</button>
- <label for="fn">Nama lengkap</label><input id="fn" autocomplete="off" maxlength="60" required value="${esc(a.nama)}">
- <div class="dua-kol"><div><label for="fk">Kelas</label><select id="fk">${kl.map(k=>`<option ${a.kelas===k?'selected':''}>${k}</option>`).join('')}</select></div><div><label for="fp">PIN (4 angka)</label><input id="fp" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" type="password" autocomplete="off" required></div></div>
+ <label for="fn">Nama lengkap</label><input id="fn" list="dn" autocomplete="off" maxlength="60" required value="${esc(a.nama)}"><datalist id="dn">${[...new Set(Object.values(LS.g('murid',{})).map(u=>u.nama))].map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
+ <label for="fk">Kelas</label><select id="fk">${kl.map(k=>`<option ${a.kelas===k?'selected':''}>${k}</option>`).join('')}</select>
  <label for="fs">Sekolah</label><input id="fs" maxlength="80" value="${esc(a.sekolah??'SD Islam Al Azhar')}">
  <p class="pesan" role="alert"></p><button class="btn" style="width:100%">▶️ Mulai belajar</button>
- <p class="kecil">Baru pertama kali? Buat sendiri 4 angka PIN, lalu ingat baik-baik. Pakai nama, kelas, dan PIN yang sama agar belajarmu berlanjut.</p></form></div>`;
- $$('[data-s]').forEach(b=>b.onclick=()=>{const v={fn:$('#fn').value,fk:$('#fk').value,fs:$('#fs').value,fp:$('#fp').value};LS.s('sampul',+b.dataset.s);tandai(null);au.pause();sampul();for(const k in v)$('#'+k).value=v[k]});
+ <p class="kecil">Tulis nama lengkap dan kelas yang sama setiap kali masuk, agar belajarmu berlanjut.</p></form></div>`;
+ $$('[data-s]').forEach(b=>b.onclick=()=>{const v={fn:$('#fn').value,fk:$('#fk').value,fs:$('#fs').value};LS.s('sampul',+b.dataset.s);tandai(null);au.pause();sampul();for(const k in v)$('#'+k).value=v[k]});
  $('#samb').onclick=e=>{sudahSamb=true;putar('sambutan',e.currentTarget).catch(()=>{})};
- $('.masuk').onsubmit=async e=>{e.preventDefault();const m=$('.pesan'),b=$('.masuk .btn:not(#samb)'),pin=$('#fp').value;if(!/^\d{4}$/.test(pin)){m.textContent='PIN harus 4 angka.';return}if($('#fn').value.trim().length<2){m.textContent='Tulis nama lengkapmu dulu.';return}
-  b.disabled=true;m.textContent='Sebentar ya …';const r=await masuk($('#fn').value,$('#fk').value,$('#fs').value,pin);b.disabled=false;m.textContent=r}}
+ $('.masuk').onsubmit=async e=>{e.preventDefault();const m=$('.pesan'),b=$('.masuk .btn:not(#samb)');if($('#fn').value.trim().length<2){m.textContent='Tulis nama lengkapmu dulu.';return}
+  b.disabled=true;m.textContent='Sebentar ya …';const r=await masuk($('#fn').value,$('#fk').value,$('#fs').value);b.disabled=false;m.textContent=r}}
 let sudahSamb=false;
 function cobaSambutan(){putar('sambutan',$('#samb')).then(()=>sudahSamb=true).catch(()=>{tandai(null);const f=e=>{removeEventListener('pointerup',f,true);if(!sudahSamb&&!$('#sampul').hidden&&!e.target.closest('#samb,form .btn')){sudahSamb=true;putar('sambutan',$('#samb')).catch(()=>{})}};addEventListener('pointerup',f,true)})}
 /* ---------- menu ---------- */
 const TAB=[["mulai","🏠","Mulai"],["pemantik","💡","Pemantik"],["aktivitas","📖","Aktivitasku"],["rangkuman","📌","Rangkuman"],["formatif","📝","Formatif"],["game","🎮","Game"],["sumatif","🏆","Sumatif"],["refleksi","💭","Refleksi"],["sertifikat","🎖️","Sertifikat"],["bintang","⭐","Bintangku"],["rekap","📊","Rekap Guru"]];
 function atas(){if(!U)return;$('#atas').innerHTML=`<span class="nm">${esc(U.nama)} · ${esc(U.kelas)}</span><span id="stat"></span><span class="bt">⭐ ${bintang(S)}</span><button class="btn s p" id="bisu" aria-label="Suara permainan">${bisu?'🔇':'🔊'}</button><button class="btn s p" id="keluar">Keluar</button>`;status(stIkon);
- $('#bisu').onclick=()=>{bisu=!bisu;LS.s('bisu',bisu);stopSuara();atas()};$('#keluar').onclick=async()=>{stopSuara();clearTimeout(simpanT);await kirim();U=null;PIN=null;S=KOSONG();$('#app').hidden=true;$('#sampul').hidden=false;sampul();scrollTo(0,0)}}
+ $('#bisu').onclick=()=>{bisu=!bisu;LS.s('bisu',bisu);stopSuara();atas()};$('#keluar').onclick=async()=>{stopSuara();clearTimeout(simpanT);await kirim();U=null;S=KOSONG();$('#app').hidden=true;$('#sampul').hidden=false;sampul();scrollTo(0,0)}}
 function buka(t){if(!TAB.some(x=>x[0]===t))t='mulai';S.tab=t;simpan();stopSuara();$('#nav').innerHTML=TAB.map(x=>`<button data-t="${x[0]}" aria-current="${x[0]===t}"><span>${x[1]}</span>${x[2]}</button>`).join('');$$('#nav button').forEach(b=>b.onclick=()=>buka(b.dataset.t));
  const c=$('#nav [aria-current=true]');innerWidth<=860&&c.scrollIntoView({inline:'center',block:'nearest'});$('#isi').innerHTML='';HAL[t]($('#isi'));scrollTo({top:0,behavior:'instant'})}
 const kepala=(j,k,img)=>`<div class="kepala"><div><h1>${j}</h1><p>${k}</p></div><img src="${IMG(img)}" alt=""></div>`;
@@ -94,7 +92,9 @@ mulai(r){r.innerHTML=`<section class="kartu judulbab"><div><div class="lab">Bab 
  <section class="kartu"><h2>🤲 Muatan Adab</h2><p>Adab sebelum membaca Al-Qur’an ${btnN('adab')}</p><div class="adab">${ADAB.map((x,i)=>`<figure><img src="${IMG('adab'+(i+1))}" alt=""><figcaption><b>${i+1}.</b> ${x}</figcaption></figure>`).join('')}</div></section>
  <section class="kartu"><h2>💻 Muatan IPTEK</h2><img class="penuh" src="${IMG('iptek')}" alt="Menggunakan media audio, video, atau slide interaktif untuk membedakan bunyi lam yang dibaca jelas dan yang masuk ke huruf sesudahnya."><p></p>${btnN('iptek')}</section>
  <section class="kartu"><h2>🗺️ Peta Konsep</h2><button data-zoom="peta" style="padding:0;width:100%"><img class="penuh" src="${IMG('peta')}" alt="Peta konsep: Alif Lam Qamariyah, Alif Lam Syamsiyah, huruf alif dan huruf wawu yang ditulis tapi tidak dibaca"></button></section>${lanjut('pemantik','Kata kunci dan pemantik')}`},
-pemantik(r){r.innerHTML=kepala('Kata Kunci dan Pertanyaan Pemantik','Baca kata kuncinya, lalu pikirkan jawaban pertanyaannya.','putra')+MATERI.map((m,i)=>`<section class="kartu berg"><div><h2>${i+1}. ${m.judul}</h2><h3>🔑 Kata Kunci</h3><div class="kunci">${m.kunci.map(k=>`<span>${k}</span>`).join('')}</div><h3 style="margin-top:.8rem">❓ Pemantik</h3><p style="font-size:1.15rem">${m.tanya}</p>${btnN('t_'+m.id)}</div><img src="${IMG(m.img)}" alt=""></section>`).join('')+lanjut('aktivitas','Aktivitasku')},
+pemantik(r){r.innerHTML=kepala('Kata Kunci dan Pertanyaan Pemantik','Baca kata kuncinya, lalu pikirkan jawaban pertanyaannya.','putra')+MATERI.map((m,i)=>`<section class="kartu berg"><div><h2>${i+1}. ${m.judul}</h2><h3>🔑 Kata Kunci</h3><p class="kecil">Ketuk kata kunci untuk melihat penjelasan dan contohnya.</p><div class="kunci">${m.kunci.map((k,n)=>`<button data-kk="${i}-${n}" aria-expanded="false">${k} <i>▾</i></button>`).join('')}</div><div class="kkp" hidden></div><h3 style="margin-top:.8rem">❓ Pemantik</h3><p style="font-size:1.15rem">${m.tanya}</p>${btnN('t_'+m.id)}</div><img src="${IMG(m.img)}" alt=""></section>`).join('')+lanjut('aktivitas','Aktivitasku');
+ $$('[data-kk]',r).forEach(b=>b.onclick=()=>{const[i,n]=b.dataset.kk.split('-').map(Number),m=MATERI[i],s=b.closest('section'),P=$('.kkp',s),tampil=b.getAttribute('aria-expanded')!=='true';stopSuara();$$('[data-kk]',s).forEach(x=>x.setAttribute('aria-expanded',x===b&&tampil));P.hidden=!tampil;if(!tampil)return;SFX.tik();const[t,c]=KUNCI[m.id][n];
+  P.innerHTML=`<h3>${m.kunci[n]}</h3><p>${t} ${btnN('k_'+m.id+'_'+n)}</p><b>Contoh:</b><div class="tabel k2"><div class="br">${c.map(x=>kartuL(x)).join('')}</div></div>`;P.scrollIntoView({behavior:'smooth',block:'nearest'})})},
 aktivitas(r){r.innerHTML=kepala('Aktivitasku','1. Dengarkan bacaannya dengan penuh perhatian. 2. Tirukan bersama guru. 3. Bacalah sendiri secara bertahap.','baca2')+
  MATERI.map((m,i)=>`<section class="kartu" data-m="${m.id}"><h2>${i+1}. ${m.judul}</h2><div class="tabel k${m.contoh.length}"><div class="br">${m.contoh.map(x=>kartuL(x,{main:1})).join('')}</div></div>
  <div class="petunjuk"><span class="e">❗</span><div><b>Petunjuk cara baca</b><br>${m.cara}</div>${btnN('c_'+m.id,'')}</div><div class="baris"><button class="btn s p" data-lat aria-pressed="false">👀 Lihat cara baca</button></div>
@@ -131,7 +131,7 @@ function formatif(r){const f=S.form,cek=(k,v)=>`<div class="cek"><button class="
   const q=FORMATIF[i];T.innerHTML=`<h2>🎯 Memilih Tantangan (${i+1} dari 10)</h2><div class="prog" style="background:var(--hjm)"><i style="width:${i*10}%"></i></div><p></p>${q.a?`<div class="st tengah"><p>Dengarkan, lalu pilih lafaz yang kamu dengar! ${btnN('f_a','')}</p><button class="btn k" data-q="${q.a}">🔊 Dengarkan ayat</button></div>`:`<div class="st tengah"><b>${q.s}</b> ${btnN('f'+i,'')}${q.ar?`<div class="ayat"><span class="ar">${polos(L[q.ar][0])}</span>${btnDgr(q.ar)}</div>`:''}</div>`}<div class="op dua">${q.o.map((o,k)=>`<button data-o="${k}"><span class="h">${'AB'[k]}</span>${opsi(o)}</button>`).join('')}</div>`;
   $$('[data-o]',T).forEach(b=>b.onclick=async()=>{if(f.a[i]!=null)return;stopSuara();const k=+b.dataset.o;f.a[i]=k;simpan();const ok=k===q.k;b.classList.add(ok?'ok':'no');$$('[data-o]',T)[q.k].classList.add('ok');const id=q.a||'';await umpan(ok,ok?['en_good','ar_benar','en_great','en_wonderful'][i%4]:['en_nice','ar_salah','en_try'][i%3],q.p||`Lafaz yang dibaca: ${opsi(q.o[q.k])}<br>${ALASAN[L[id][1]]}`);soal(i+1)})}
  soal(f.ok?99:no)}
-const opsi=o=>L[o]?`<span class="ar">${polos(L[o][0])}</span>`:o.startsWith('@')?`<span class="ar">${polos(L[o.slice(1)][0])}</span>`:/[āīūḥṭṣḍẓṡ]/.test(o)?`<span class="lat" style="font-size:1rem">${o}</span>`:esc(o);
+const opsi=o=>L[o]?`<span class="ar">${polos(L[o][0])}</span>`:o.startsWith('@')?`<span class="ar">${polos(L[o.slice(1)][0])}</span>`:esc(o);
 function ikatCek(r){$$('[data-c]',r).forEach(b=>b.onclick=()=>{S.cek[b.dataset.c]=+b.dataset.v;simpan();SFX.tik();$$(`[data-c="${b.dataset.c}"]`,r).forEach(z=>z.setAttribute('aria-pressed',z===b))})}
 /* ---------- sumatif ---------- */
 const URUT_BANK=[2,4,0,3,1];
@@ -200,10 +200,9 @@ function rekap(r){r.innerHTML=kepala('📊 Rekap Nilai Seluruh Murid','Halaman i
   $$('[data-d]',E).forEach(b=>b.onclick=()=>rinci(M,M.find(x=>x.id===b.dataset.d),kel))}
  function rinci(M,x,kel){const s=x.data.sum||{a:{}},D=$('#dt');D.innerHTML=`<div class="kartu" style="box-shadow:0 0 0 .15rem var(--hj);margin-top:1rem"><h2>${esc(x.nama)} · ${esc(x.kelas)}</h2><p>Refleksi: ${x.data.ref?.e!=null?['😍 Senang sekali','🙂 Senang','😐 Biasa saja','😕 Masih bingung'][x.data.ref.e]:'–'}${x.data.ref?.t1?'<br>Paling diingat: '+esc(x.data.ref.t1):''}${x.data.ref?.t2?'<br>Ingin dilatih: '+esc(x.data.ref.t2):''}</p>
   ${s.ok?SUMATIF.map((q,i)=>q.t==='esai'?`<div class="bahas"><b>${i+1}.</b> ${teks(q.s)}<br><b>Jawaban:</b> ${esc(s.a[i]||'–')}<br><span class="kecil">Skor sementara ${s.sk[i]} dari 6</span></div>`:'').join('')+`<p></p><div class="baris"><label>Nilai esai dari guru (0–30) <input id="ne" class="isi" style="width:6rem" type="number" min="0" max="30" step="0.5" value="${x.esai_guru??s.es}"></label><button class="btn s" id="nb">Simpan nilai esai</button></div>`:'<p>Belum mengumpulkan sumatif.</p>'}
-  <p></p><div class="baris"><button class="btn s p" id="rp">Atur ulang PIN</button><button class="btn s p" id="hp" style="color:var(--mr)">Hapus murid</button></div><p class="pesan"></p></div>`;D.scrollIntoView({behavior:'smooth'});
+  <p></p><div class="baris"><button class="btn s p" id="hp" style="color:var(--mr)">Hapus murid</button></div><p class="pesan"></p></div>`;D.scrollIntoView({behavior:'smooth'});
   const ak=async(a,n)=>{try{const z=await rpc('paq2_guru_aksi',{p_kode:kodeG,p_aksi:a,p_id:x.id,p_nilai:n??null});if(!z.ok)throw 0;return 1}catch(e){$('.pesan',D).textContent='Belum berhasil. Periksa internet.';return 0}};
   if($('#nb'))$('#nb').onclick=async()=>{const v=Math.min(30,Math.max(0,+$('#ne').value||0));if(await ak('esai',v)){x.esai_guru=v;lihat(M,kel)}};
-  $('#rp').onclick=async()=>{if(await ak('reset_pin'))$('.pesan',D).textContent='PIN sudah diatur ulang. Murid dapat membuat PIN baru saat masuk.'};
   $('#hp').onclick=async e=>{const b=e.currentTarget;if(!b._y){b._y=1;b.textContent='Tekan lagi untuk menghapus';return}if(await ak('hapus'))lihat(M.filter(z=>z!==x),kel)}}
 }
 const tgl=t=>t?new Date(t).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'–';
